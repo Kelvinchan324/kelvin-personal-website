@@ -1,22 +1,39 @@
 # Kelvin Chan — Personal Website
 
-A responsive personal portfolio connecting robotics research, ARGUS, Athenaestus OS and engineering education.
+A responsive personal portfolio focused on ARGUS, robotics research and engineering education. The visual system defaults to light mode with red, light blue and black; visitors can optionally select dark mode.
 
 ## Preview
 
-Run `node scripts/serve.mjs`, then open the printed localhost address. No dependencies or build step are required. Deploy the contents of `dist/` to any static host.
+Run `node scripts/serve.mjs`, then open the printed localhost address. The committed `dist/` folder is ready to serve without installing dependencies. Deploy its contents to any static host.
 
 ## Editing
 
 - `dist/index.html`: profile, projects, experience and contact links.
 - `dist/assets/site.css`: responsive layout and visual design.
-- `dist/assets/site.js`: project details, architecture explorer and mobile navigation.
-- `dist/assets/`: selected portfolio images.
+- `dist/assets/site.js`: ARGUS media tabs, theme selection, mobile navigation and journey media viewers.
+- `content/journey.json`: the editable source for all eight expandable journey entries and their attachments.
+- `dist/assets/`: selected images, a video, CAD references and a GLB concept model.
+
+After changing `content/journey.json`, run `node scripts/build-journey.mjs` and commit both the source and the generated `dist/index.html` and `dist/assets/journey-data.js`.
+
+Each entry supports `image`, `video`, `website`, `model`, `files` and `notes` artifacts. Add local assets beneath `dist/assets/` and use paths relative to `dist/`. Native SolidWorks files are offered as downloads. For an interactive 3D preview, export a GLB and use a `model` artifact with a poster image. Website previews load only when requested; sites that prohibit framing retain an external link.
+
+## Interaction and accessibility
+
+Native details/summary controls keep work descriptions usable without JavaScript. Media tabs support arrow keys and Home/End; themes are remembered only after a visitor makes a choice. Video pauses when its panel closes or another tab is selected. Animations respect reduced-motion settings. The 3D viewer is loaded only when a model is selected, with an image/download fallback if it cannot render.
 
 ## Content provenance
 
 Prepared on 4 October 2026 from the supplied A.T Matrix Studio website source, its archived Kelvin profile photograph, the ARGUS collaboration overview, and Athenaestus OS README and architecture notes. The live studio URL could not be retrieved during initial research, so the local website source was used. Experience dates reflect that supplied profile and should be kept current by the owner.
 
-ARGUS imagery is labelled as a cockpit concept. ARGUS remains a research prototype; cross-platform control is not presented as commercially validated. Athenaestus OS is a personal prototype with provider-backed AI identified as planned. The architectural illustration is explanatory, not a screenshot or a working AI service.
+ARGUS imagery is labelled as a cockpit concept or archived demonstration. ARGUS remains a research prototype; cross-platform control is not presented as commercially validated. Athenaestus OS was removed from the portfolio at the owner's request.
+
+The ARGUS native CAD references come from the supplied collaboration repository's cockpit/cad folder. The model shown under the studio entry is the supplied robot-puppy V0.1 packaging and styling draft; it is explicitly not production-ready or print-ready. The HKU exhibition image and related dual-arm video come from the studio's website assets. Entries without verified role-specific files use work summaries derived from the supplied profile; no research papers, datasets, institution-owned CAD or student work have been invented or attached.
+
+The owner has not supplied additional role-specific links or CAD files yet. Add them to the appropriate record in `content/journey.json` when ready.
 
 Contact links lead to the existing studio contact page. No form, analytics, trackers, API credentials, personal databases or private research documents are included. Google Fonts is optional; system font fallbacks are provided. No software or asset redistribution license has been assigned.
+
+## Third-party component
+
+The interactive GLB viewer uses Google's model-viewer 4.1.0, vendored in `dist/assets/vendor/` under the Apache License 2.0. Its license is included alongside the component. Documentation: https://modelviewer.dev/. That component's license does not grant rights to this portfolio's original content or assets.

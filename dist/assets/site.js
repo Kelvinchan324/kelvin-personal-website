@@ -1,22 +1,137 @@
+import { journeys } from './journey-data.js';
+
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
-menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', String(open)); navigation.classList.toggle('open', open); });
-navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.setAttribute('aria-expanded', 'false'); navigation.classList.remove('open'); }));
+function closeMenu() {menu.setAttribute('aria-expanded','false'); navigation.classList.remove('open');}
+menu.addEventListener('click', () => {
+  const open = menu.getAttribute('aria-expanded') !== 'true';
+  menu.setAttribute('aria-expanded', String(open));
+  navigation.classList.toggle('open', open);
+});
+navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', event => { if(event.key === 'Escape') closeMenu(); });
 document.querySelector('#year').textContent = new Date().getFullYear();
-const dialog = document.querySelector('#project-dialog');
-const content = document.querySelector('#dialog-content');
-const projects = {
-  argus: `<h2 id="dialog-title">ARGUS</h2><p>A multimodal robot-control and connection research prototype. The question behind the project: when does an immersive cockpit make a real task easier, faster or more accurate?</p><div class="detail-status"><p><strong>Current stage:</strong> VR video streaming and selected sensor readings have been demonstrated. Stable cross-platform control and commercial deployment remain validation goals.</p></div><div class="detail-grid"><div><h3>The system</h3><ul><li>VR presents the robot’s perspective.</li><li>Leader arms provide manipulation input.</li><li>Foot pedals support locomotion or task-specific commands.</li><li>dimOS provides a foundation for video, sensor and control connections.</li></ul></div><div><h3>The next proof</h3><ul><li>A reliable single-robot perception and control loop.</li><li>Measured latency, connection loss and emergency-stop behaviour.</li><li>Platform-specific control mapping and handover.</li><li>Comparison with monitor-and-controller operation on the same task.</li></ul></div></div><h3>A platform-specific approach</h3><p>The research spans Aloha Mini, a four-arm mobile platform and Unitree Go2, with additional robot forms under development. Shared operator inputs still require individual adapters, capability profiles and safety validation.</p><a class="button primary dialog-link" href="https://github.com/Kelvinchan324/ARGUS-collaboration" target="_blank" rel="noopener noreferrer">Explore ARGUS on GitHub</a>`,
-  athena: `<h2 id="dialog-title">Athenaestus OS</h2><p>A personal research and engineering operating system built around connected, durable knowledge. The original plan brings two complementary personas together over a single Knowledge Core.</p><div class="architecture-controls" role="group" aria-label="Explore architecture layers"><button data-layer="core" aria-pressed="true">Knowledge Core</button><button data-layer="athena" aria-pressed="false">Athena / Think</button><button data-layer="hephaestus" aria-pressed="false">Hephaestus / Build</button></div><div class="architecture-panel" aria-live="polite"></div><div class="detail-grid"><div><h3>Prototype foundation</h3><ul><li>Paper library with PDF ingestion and metadata.</li><li>Notes, experiments, projects and teaching workspaces.</li><li>Typed relationships and an interactive knowledge graph.</li><li>Cross-object search and an append-only timeline.</li><li>Local SQLite storage and a desktop-ready interface.</li></ul></div><div><h3>Original direction</h3><ul><li>Route requests to THINK, BUILD or BOTH.</li><li>Give both personas shared research context.</li><li>Persist structured handoffs for review.</li><li>Connect model providers through replaceable adapters.</li><li>Add specialist tools without fragmenting memory.</li></ul></div></div><div class="detail-status"><p><strong>AI integration status:</strong> The documented persona system prepares context and routing. Provider-backed responses and future specialist agents are planned capabilities, not a live service on this website.</p></div><h3>Engineering foundation</h3><p>React and TypeScript interface · Tauri desktop scaffold · FastAPI services · SQLAlchemy and SQLite. Clear boundaries between the interface, services and durable research memory.</p>`
-};
-const layers = {
-  core: ['One shared memory', 'Papers, notes, experiments and projects connect through typed relationships. An event timeline records changes so research stays traceable.'],
-  athena: ['Athena — understand and reason', 'The thinking persona is designed to assemble evidence and strategy from shared research context before handing a defined problem to the build side.'],
-  hephaestus: ['Hephaestus — create and test', 'The building persona is designed to receive a structured handoff, connect engineering work to the same Knowledge Core, and preserve the results for the next iteration.']
-};
-function showLayer(key) { const panel = content.querySelector('.architecture-panel'); if (!panel) return; const [title, description] = layers[key]; panel.replaceChildren(); const heading = document.createElement('h3'); heading.textContent = title; const paragraph = document.createElement('p'); paragraph.textContent = description; panel.append(heading, paragraph); content.querySelectorAll('[data-layer]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.layer === key))); }
-document.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => { content.innerHTML = projects[button.dataset.project]; showLayer('core'); dialog.showModal(); document.body.style.overflow = 'hidden'; dialog.scrollTop = 0; }));
-content.addEventListener('click', event => { const button = event.target.closest('[data-layer]'); if (button) showLayer(button.dataset.layer); });
-document.querySelector('.close-dialog').addEventListener('click', () => dialog.close());
-dialog.addEventListener('close', () => { document.body.style.overflow = ''; });
-dialog.addEventListener('click', event => { if (event.target === dialog) { const bounds = dialog.getBoundingClientRect(); if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close(); } });
+
+const themeButton = document.querySelector('.theme-toggle');
+function updateThemeLabel() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  themeButton.setAttribute('aria-label', 'Switch to ' + (dark ? 'light' : 'dark') + ' mode');
+  themeButton.title = themeButton.getAttribute('aria-label');
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#0d131b' : '#f5f7fa';
+}
+themeButton.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem('kc-theme', theme); } catch {}
+  updateThemeLabel();
+});
+updateThemeLabel();
+
+const progress = document.querySelector('.scroll-progress');
+let scrollPending = false;
+function updateProgress() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0) + ')';
+  scrollPending = false;
+}
+window.addEventListener('scroll', () => { if (!scrollPending) { scrollPending = true; requestAnimationFrame(updateProgress); } }, {passive:true});
+window.addEventListener('resize', updateProgress);
+updateProgress();
+
+function keyboardTabs(tablist, select) {
+  tablist.addEventListener('keydown', event => {
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+    const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+    const current = tabs.indexOf(document.activeElement);
+    if (current < 0) return;
+    event.preventDefault();
+    const index = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (current + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+    select(tabs[index]); tabs[index].focus();
+  });
+}
+const projectTabs = document.querySelector('.media-toolbar');
+function selectProjectTab(button) {
+  projectTabs.querySelectorAll('[role="tab"]').forEach(tab => {
+    const active = tab === button;
+    tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1;
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    panel.hidden = !active;
+    if (!active) panel.querySelectorAll('video').forEach(video => video.pause());
+  });
+}
+projectTabs.addEventListener('click', event => { const button = event.target.closest('[role="tab"]'); if (button) selectProjectTab(button); });
+keyboardTabs(projectTabs,selectProjectTab);
+
+const create = (tag, className, text) => { const node = document.createElement(tag); if(className) node.className = className; if(text) node.textContent = text; return node; };
+const externalLink = (label,url,className='artifact-action') => { const link=create('a',className,label); link.href=url; link.target='_blank'; link.rel='noopener noreferrer'; return link; };
+const downloadLink = (label,url) => { const link=create('a','artifact-action',label); link.href=url; link.download=''; return link; };
+let modelModule;
+
+async function showModel(panel, artifact) {
+  const stage=create('div','model-stage');
+  const model=create('model-viewer');
+  model.setAttribute('src',artifact.src); model.setAttribute('poster',artifact.poster);
+  model.setAttribute('alt',artifact.title); model.setAttribute('camera-controls',''); model.setAttribute('touch-action','pan-y');
+  model.setAttribute('camera-orbit','35deg 65deg auto'); model.setAttribute('shadow-intensity','1');
+  model.setAttribute('exposure','1'); model.setAttribute('interaction-prompt','none');
+  const status=create('p','model-status','Loading interactive 3D view…'); status.setAttribute('role','status');
+  model.addEventListener('load',()=>status.remove(),{once:true});
+  model.addEventListener('error',()=>{status.textContent='3D preview unavailable in this browser. You can download the model below.';},{once:true});
+  stage.append(model,status); panel.append(stage);
+  const controls=create('div','model-controls'); controls.append(create('span','','DRAG TO ROTATE / SCROLL TO ZOOM'));
+  const actions=create('div','artifact-actions'); const reset=create('button','artifact-action','Reset view');reset.type='button';
+  reset.addEventListener('click',()=>{model.setAttribute('camera-orbit','35deg 65deg auto');model.setAttribute('camera-target','auto auto auto');model.setAttribute('field-of-view','auto');model.jumpCameraToGoal?.();});
+  actions.append(reset,downloadLink('Download GLB',artifact.src)); controls.append(actions);panel.append(controls);
+  try { modelModule ??= import('./vendor/model-viewer.min.js'); await modelModule; }
+  catch {status.textContent='3D preview could not load. Download the model or view the concept image.';const fallback=create('img','artifact-image');fallback.src=artifact.poster;fallback.alt=artifact.title;stage.prepend(fallback);}
+}
+
+function renderArtifact(workspace, index) {
+  const entry=journeys.find(item=>item.id===workspace.dataset.journey);
+  const artifact=entry?.artifacts[index]; if(!artifact) return;
+  const panel=workspace.querySelector('.artifact-panel');
+  panel.querySelectorAll('video').forEach(video=>video.pause());
+  panel.replaceChildren(); panel.setAttribute('aria-labelledby','tab-'+entry.id+'-'+index);
+  workspace.querySelectorAll('[role="tab"]').forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});
+  workspace.dataset.activeArtifact=String(index);
+  if(artifact.type==='image') {
+    const image=create('img','artifact-image');image.src=artifact.src;image.alt=artifact.caption;image.loading='lazy';panel.append(image);
+  } else if(artifact.type==='video') {
+    const video=create('video');video.controls=true;video.playsInline=true;video.preload='metadata';video.poster=artifact.poster;video.src=artifact.src;
+    video.append(downloadLink('Download video',artifact.src));panel.append(video);
+  } else if(artifact.type==='model') {
+    showModel(panel,artifact);
+  } else if(artifact.type==='website') {
+    const card=create('div','website-card');card.append(create('span','eyebrow','ON THE WEB'),create('h4','',artifact.title),create('p','',new URL(artifact.url).hostname));
+    const actions=create('div','artifact-actions');const preview=create('button','artifact-action','Load website here');preview.type='button';
+    actions.append(externalLink('Open full website',artifact.url,'artifact-action accent'),preview);card.append(actions);panel.append(card);
+    preview.addEventListener('click',()=>{
+      const iframe=create('iframe','embedded-website');iframe.title=artifact.title;iframe.src=artifact.url;iframe.loading='lazy';iframe.referrerPolicy='no-referrer';iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups');
+      card.after(iframe);preview.remove();
+      const note=create('p','artifact-caption','If this website does not allow embedded viewing, use “Open full website” above.');iframe.after(note);
+    },{once:true});
+  } else if(artifact.type==='files') {
+    const list=create('div','file-list');artifact.files.forEach(file=>{
+      const link=create('a','file-row');link.href=file.src;link.download='';const label=create('span');label.append(create('b','',file.title));link.append(label,create('span','',file.format+' ↓'));list.append(link);
+    });panel.append(list);
+  } else if(artifact.type==='notes') {
+    const notes=create('div','artifact-notes');notes.append(create('h4','',artifact.heading));const sections=create('div','note-sections');
+    artifact.sections.forEach(section=>{const block=create('div');block.append(create('strong','',section.title),create('p','',section.text));sections.append(block);});notes.append(sections);panel.append(notes);
+  }
+  panel.append(create('p','artifact-caption',artifact.caption));
+}
+
+document.querySelectorAll('.journey-entry').forEach(details=>{
+  const workspace=details.querySelector('.artifact-workspace');
+  const tabs=workspace.querySelector('.artifact-tabs');
+  const select=button=>renderArtifact(workspace,Number(button.dataset.artifact));
+  tabs.addEventListener('click',event=>{const button=event.target.closest('[data-artifact]');if(button)select(button);});
+  keyboardTabs(tabs,select);
+  details.addEventListener('toggle',()=>{
+    if(details.open && workspace.dataset.activeArtifact===undefined) renderArtifact(workspace,0);
+    if(!details.open) workspace.querySelectorAll('video').forEach(video=>video.pause());
+    updateProgress();
+  });
+});
+function openLinkedJourney(){const target=document.getElementById(location.hash.slice(1));if(target?.matches('.journey-entry')){target.open=true;}}
+window.addEventListener('hashchange',openLinkedJourney);openLinkedJourney();
