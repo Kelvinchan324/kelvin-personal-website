@@ -45,3 +45,5 @@ The journey uses a vertical timeline with synchronized Expand all / Collapse all
 The studio journey now retains only an external “Open Full website” button in its supporting-work area; its previous media tabs and embedded website option have been removed.
 
 The HKU Roboarm Contest card uses the official 2026/27 contest logo from the linked HKU Active Learning website. Credit for designing the competition rules and creating the game-rules introduction video was supplied directly by Kelvin.
+
+The studio website now uses the same website tab and branded card layout as the HKU Roboarm Contest, with its logo, external website button and optional embedded preview.

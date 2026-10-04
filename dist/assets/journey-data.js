@@ -21,7 +21,9 @@ export const journeys = [
         "type": "website",
         "title": "A.T Matrix Studio website",
         "url": "https://www.atmatrix-studio.com",
-        "presentation": "link-only"
+        "logo": "assets/organizations/atmatrix-black.jpg",
+        "logoAlt": "A.T Matrix Studio",
+        "caption": "The studio’s public website."
       }
     ],
     "logo": "assets/organizations/atmatrix-black.jpg"
