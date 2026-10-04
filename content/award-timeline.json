@@ -3,6 +3,13 @@
     "year": "2025",
     "items": [
       {
+        "title": "Meituan Low-Altitude Economy Challenge",
+        "result": "Creativity Category Champion",
+        "detail": "Intelligent Flight Management Challenge · Team award",
+        "image": "meituan-challenge",
+        "alt": "Meituan Challenge team with its aerial-ground robot"
+      },
+      {
         "title": "USEL–ASMPT Technology Award",
         "result": "Silver Award",
         "detail": "Student-initiated experiential learning · Team award",
@@ -54,18 +61,6 @@
         "title": "HKSAR Government Scholarship",
         "result": "Talent Development Scholarship",
         "detail": "Individual recognition"
-      }
-    ]
-  },
-  {
-    "year": "Further recognition",
-    "items": [
-      {
-        "title": "Meituan Low-Altitude Economy Challenge",
-        "result": "Creativity Category Champion",
-        "detail": "Intelligent Flight Management Challenge · Team award",
-        "image": "meituan-challenge",
-        "alt": "Meituan Challenge team with its aerial-ground robot"
       }
     ]
   }
