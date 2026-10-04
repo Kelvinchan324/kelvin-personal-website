@@ -1,0 +1,72 @@
+[
+  {
+    "year": "2025",
+    "items": [
+      {
+        "title": "USEL–ASMPT Technology Award",
+        "result": "Silver Award",
+        "detail": "Student-initiated experiential learning · Team award",
+        "image": "usel-asmpt-2025",
+        "alt": "USEL–ASMPT award presentation with the team and its robot"
+      },
+      {
+        "title": "AERC Manual Drone Racing",
+        "result": "Honorary Mention",
+        "detail": "HKUST robotics competition team",
+        "image": "aerc-2025",
+        "alt": "The team with awards at AERC 2025"
+      },
+      {
+        "title": "HKSAR Government Scholarship",
+        "result": "Reach Out Award",
+        "detail": "Individual recognition"
+      }
+    ]
+  },
+  {
+    "year": "2022",
+    "items": [
+      {
+        "title": "Hong Kong Robocon",
+        "result": "1st Runner-up · Best Engineering Award",
+        "detail": "HKUST Robotics Team",
+        "image": "robocon-2022",
+        "alt": "HKUST team and competition robots at Hong Kong Robocon 2022"
+      },
+      {
+        "title": "HKSAR Government Scholarship",
+        "result": "Talent Development Scholarship",
+        "detail": "Individual recognition"
+      }
+    ]
+  },
+  {
+    "year": "2021",
+    "items": [
+      {
+        "title": "Hong Kong & ABU Robocon",
+        "result": "Hong Kong Champion · Best Engineering Award",
+        "detail": "ABU Robocon Best Design Award · HKUST Robotics Team",
+        "image": "robocon-2021",
+        "alt": "Robocon 2021 competition scene with the team and robot"
+      },
+      {
+        "title": "HKSAR Government Scholarship",
+        "result": "Talent Development Scholarship",
+        "detail": "Individual recognition"
+      }
+    ]
+  },
+  {
+    "year": "Further recognition",
+    "items": [
+      {
+        "title": "Meituan Low-Altitude Economy Challenge",
+        "result": "Creativity Category Champion",
+        "detail": "Intelligent Flight Management Challenge · Team award",
+        "image": "meituan-challenge",
+        "alt": "Meituan Challenge team with its aerial-ground robot"
+      }
+    ]
+  }
+]

@@ -57,3 +57,5 @@ DDC Academy includes three owner-supplied photos enhanced using the built-in ima
 ## Awards
 
 Awards and scholarship names are transcribed from the owner’s archived `Chan_Chi_Kit_CV.pdf`, Awards & Achievements section. Robotics results are identified as team awards. The CV does not give years for Meituan or AERC, so those cards omit dates. `content/awards.json` records the content; the awards markup is in `dist/index.html`.
+
+The awards presentation now uses a vertical photo timeline with compact text. Photos are copied from the studio website competition archive without alteration. AERC 2025 is dated from the event banner in its photo and the local competition record. Meituan remains under “Further recognition” because its year is not established. Scholarships remain text entries without unrelated photographs. Timeline content is recorded in `content/award-timeline.json`; original award records are retained in `content/awards.json`.
