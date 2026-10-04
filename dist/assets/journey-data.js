@@ -156,24 +156,16 @@ export const journeys = [
     ],
     "artifacts": [
       {
-        "type": "notes",
-        "title": "Research focus",
-        "heading": "Where robotics meets experimental physics",
-        "sections": [
-          {
-            "title": "Locate",
-            "text": "Autonomous UAV localization provides the spatial context for sensing."
-          },
-          {
-            "title": "Sense",
-            "text": "Silicon hybrid pixel detectors provide a basis for radiation measurements."
-          },
-          {
-            "title": "Connect",
-            "text": "Robotic integration brings localization and detector information into a shared experimental workflow."
-          }
-        ],
-        "caption": "Research focus: autonomous localization and radiation sensing in high-energy physics environments."
+        "type": "image",
+        "title": "Accelerator tunnel",
+        "src": "assets/cern/accelerator-tunnel.png",
+        "caption": "Inside CERN's underground accelerator infrastructure during the 2024 summer research programme."
+      },
+      {
+        "type": "image",
+        "title": "Swiss research journey",
+        "src": "assets/cern/jungfraujoch.png",
+        "caption": "At Jungfraujoch during the summer research experience in Switzerland."
       }
     ],
     "logo": "assets/organizations/cern.jpg"

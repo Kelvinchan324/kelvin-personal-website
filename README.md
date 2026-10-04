@@ -64,6 +64,8 @@ The HKUST Robotics Team journey entry reuses the verified competition archive ph
 
 The Hong Kong Observatory journey entry uses three owner-supplied photographs showing nighttime radiation monitoring, a mobile Observatory vehicle and meteorological balloon work. These photographs replace the previous Work Notes artifact in that journey entry.
 
+The CERN journey entry uses two owner-supplied photographs from the 2024 summer research experience: one inside the accelerator infrastructure and one at Jungfraujoch. These photographs replace the previous Work Notes artifact in that journey entry.
+
 HKU DEEPTECH100 appears under 2026 as “ARGUS Project,” with the supporting “Programme experience” detail. Its presentation image is copied without alteration from the studio website competition archive and links back to the full local image.
 
 ARGUS robot introductions are based on the current local ARGUS collaboration README and platform pages: Robot-AR, Aloha Mini, Bimanual Bunker Mini, Open Duck Mini, Pupper V3 and Unitree Go2. The copy describes platform roles and ongoing integration work, without implying that every hardware connection is complete. Content is recorded in `content/argus-robots.json`.
