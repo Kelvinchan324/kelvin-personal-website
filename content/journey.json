@@ -7,7 +7,7 @@
     "category": "BUILD",
     "intro": "A place to turn robotics research into prototypes, demonstrations and hands-on learning.",
     "work": [
-      "Developing ARGUS as a shared operator interface across different robot platforms.",
+      "Developing ARGUS as a multi-robot telepresence and control system, connecting a shared operator experience with platform-specific robot adapters.",
       "Bringing mechanical design, electronics and software together in robotics prototypes.",
       "Translating complex engineering into demonstrations and accessible learning experiences."
     ],
@@ -60,7 +60,7 @@
         "caption": "Dual six-axis robotic-arm teleoperation demonstration from the studio’s video library."
       }
     ],
-    "logo": "assets/organizations/atmatrix.png"
+    "logo": "assets/organizations/atmatrix-black.jpg"
   },
   {
     "id": "hku",

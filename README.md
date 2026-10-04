@@ -37,3 +37,7 @@ Contact links lead to the existing studio contact page. No form, analytics, trac
 ## Third-party component
 
 The interactive GLB viewer uses Google's model-viewer 4.1.0, vendored in `dist/assets/vendor/` under the Apache License 2.0. Its license is included alongside the component. Documentation: https://modelviewer.dev/. That component's license does not grant rights to this portfolio's original content or assets.
+
+## Latest presentation updates
+
+The journey uses a vertical timeline with synchronized Expand all / Collapse all controls. ARGUS scope and integration status were checked against the current GitHub repository README on 4 October 2026: the cockpit is one component of the multi-robot telepresence and control project, Robot-AR has a software prototype, and the remaining platforms are at earlier integration stages. The white studio tile uses the supplied original black logo JPG. The header GitHub link is active; the LinkedIn icon awaits the owner’s profile URL and intentionally has no invented destination.

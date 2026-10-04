@@ -135,3 +135,19 @@ document.querySelectorAll('.journey-entry').forEach(details=>{
 });
 function openLinkedJourney(){const target=document.getElementById(location.hash.slice(1));if(target?.matches('.journey-entry')){target.open=true;}}
 window.addEventListener('hashchange',openLinkedJourney);openLinkedJourney();
+
+const journeyEntries = [...document.querySelectorAll('.journey-entry')];
+const expandAll = document.querySelector('.expand-all');
+function syncExpandAll() {
+  const allOpen = journeyEntries.every(entry => entry.open);
+  expandAll.setAttribute('aria-expanded', String(allOpen));
+  expandAll.innerHTML = (allOpen ? 'Collapse all' : 'Expand all') + ' <span aria-hidden="true">' + (allOpen ? '−' : '+') + '</span>';
+}
+expandAll.hidden = false;
+expandAll.addEventListener('click', () => {
+  const open = !journeyEntries.every(entry => entry.open);
+  journeyEntries.forEach(entry => { entry.open = open; });
+  syncExpandAll();
+});
+journeyEntries.forEach(entry => entry.addEventListener('toggle', syncExpandAll));
+syncExpandAll();
