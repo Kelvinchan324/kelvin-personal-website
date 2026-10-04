@@ -45,6 +45,12 @@ export const journeys = [
     ],
     "artifacts": [
       {
+        "type": "website",
+        "title": "ENGG1101 Roboarm Contest",
+        "url": "https://activelearning.engg.hku.hk/engg1101/roboarm-contest",
+        "caption": "HKU Engineering Active Learning: ENGG1101 Roboarm Contest."
+      },
+      {
         "type": "image",
         "title": "HKU / EMSD demonstration",
         "src": "assets/media/hku-exhibition.webp",
