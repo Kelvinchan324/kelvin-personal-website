@@ -238,24 +238,22 @@ export const journeys = [
     ],
     "artifacts": [
       {
-        "type": "notes",
-        "title": "Instrumentation workflow",
-        "heading": "Measure. Monitor. Explain.",
-        "sections": [
-          {
-            "title": "Hardware",
-            "text": "PCB and ESP32 systems connect to meteorological and radiation instruments."
-          },
-          {
-            "title": "Monitoring",
-            "text": "Embedded monitoring brings instrument information into an observable workflow."
-          },
-          {
-            "title": "Outreach",
-            "text": "Radiation-safety STEM activities make the underlying science easier to understand."
-          }
-        ],
-        "caption": "Embedded monitoring for meteorological and radiation instrumentation, alongside STEM outreach."
+        "type": "image",
+        "title": "Radiation monitoring",
+        "src": "assets/hko/radiation-monitor-night.png",
+        "caption": "Taking an environmental radiation reading during nighttime field monitoring."
+      },
+      {
+        "type": "image",
+        "title": "Mobile observatory",
+        "src": "assets/hko/mobile-observatory-vehicle.png",
+        "caption": "Field instrumentation work with a Hong Kong Observatory mobile monitoring vehicle."
+      },
+      {
+        "type": "image",
+        "title": "Weather balloon",
+        "src": "assets/hko/weather-balloon.png",
+        "caption": "Supporting upper-air observation work with a meteorological balloon."
       }
     ],
     "logo": "assets/organizations/hko.png"
