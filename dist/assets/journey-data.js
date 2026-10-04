@@ -279,24 +279,28 @@ export const journeys = [
     ],
     "artifacts": [
       {
-        "type": "notes",
-        "title": "Engineering contributions",
-        "heading": "One robot. Many engineering disciplines.",
-        "sections": [
-          {
-            "title": "Mechanisms",
-            "text": "Direct-drive steering and autonomous mechanisms connect mechanical design to competition tasks."
-          },
-          {
-            "title": "Control",
-            "text": "Embedded systems translate those mechanisms into coordinated behaviour."
-          },
-          {
-            "title": "Integration",
-            "text": "Team leadership keeps hardware, electronics and software moving toward a working robot."
-          }
-        ],
-        "caption": "Mechanical design, embedded control and multidisciplinary integration for competition robotics."
+        "type": "image",
+        "title": "Robocon 2022",
+        "src": "assets/awards/robocon-2022.webp",
+        "caption": "Hong Kong Robocon 2022 — 1st Runner-up and Best Engineering Award."
+      },
+      {
+        "type": "image",
+        "title": "Robocon 2021",
+        "src": "assets/awards/robocon-2021.webp",
+        "caption": "Hong Kong Robocon 2021 Champion, Best Engineering Award and ABU Robocon Best Design Award."
+      },
+      {
+        "type": "image",
+        "title": "Meituan Challenge",
+        "src": "assets/awards/meituan-challenge.webp",
+        "caption": "Meituan Low-Altitude Economy Challenge 2025 — Creativity Category Champion."
+      },
+      {
+        "type": "image",
+        "title": "AERC Drone Racing",
+        "src": "assets/awards/aerc-2025.webp",
+        "caption": "AERC Manual Drone Racing 2025 — Honorary Mention."
       }
     ],
     "logo": "assets/organizations/hkust.svg"

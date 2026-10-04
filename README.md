@@ -60,6 +60,8 @@ Awards and scholarship names are transcribed from the owner’s archived `Chan_C
 
 The awards presentation now uses a vertical photo timeline with compact text. Photos are copied from the studio website competition archive without alteration. AERC 2025 is dated from the event banner in its photo and the local competition record. The owner confirmed Meituan as the latest 2025 award, so it appears first in that year. Scholarships remain text entries without unrelated photographs. Timeline content is recorded in `content/award-timeline.json`; original award records are retained in `content/awards.json`.
 
+The HKUST Robotics Team journey entry reuses the verified competition archive photographs for Robocon 2021, Robocon 2022, the 2025 Meituan Low-Altitude Economy Challenge and 2025 AERC Manual Drone Racing. These photographs replace the previous Work Notes artifact in that journey entry.
+
 HKU DEEPTECH100 appears under 2026 as “ARGUS Project,” with the supporting “Programme experience” detail. Its presentation image is copied without alteration from the studio website competition archive and links back to the full local image.
 
 ARGUS robot introductions are based on the current local ARGUS collaboration README and platform pages: Robot-AR, Aloha Mini, Bimanual Bunker Mini, Open Duck Mini, Pupper V3 and Unitree Go2. The copy describes platform roles and ongoing integration work, without implying that every hardware connection is complete. Content is recorded in `content/argus-robots.json`.
