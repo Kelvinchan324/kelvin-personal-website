@@ -137,6 +137,24 @@ export const journeys = [
     ],
     "artifacts": [
       {
+        "type": "image",
+        "title": "Circuit lesson",
+        "src": "assets/media/ddc-circuits-enhanced.png",
+        "caption": "Teaching electrical circuits at DDC Academy."
+      },
+      {
+        "type": "image",
+        "title": "Laboratory visit",
+        "src": "assets/media/ddc-laboratory-enhanced.png",
+        "caption": "Exploring laboratory equipment during the DDC Academy programme."
+      },
+      {
+        "type": "image",
+        "title": "Satellite lesson",
+        "src": "assets/media/ddc-satellites-enhanced.png",
+        "caption": "Introducing communication satellites in a DDC Academy class."
+      },
+      {
         "type": "notes",
         "title": "Mission-to-prototype workflow",
         "heading": "Learn by building the complete mission",
