@@ -38,6 +38,18 @@ window.addEventListener('scroll', () => { if (!scrollPending) { scrollPending = 
 window.addEventListener('resize', updateProgress);
 updateProgress();
 
+const selectedWorkToggle = document.querySelector('.selected-work-toggle');
+const selectedWorkContent = document.querySelector('#selected-work-content');
+if (selectedWorkToggle && selectedWorkContent) {
+  selectedWorkToggle.addEventListener('click', () => {
+    const expanded = selectedWorkToggle.getAttribute('aria-expanded') === 'true';
+    selectedWorkToggle.setAttribute('aria-expanded', String(!expanded));
+    selectedWorkContent.hidden = expanded;
+    selectedWorkToggle.innerHTML = (expanded ? 'Show selected work' : 'Collapse selected work') + ' <span aria-hidden="true">' + (expanded ? '+' : '−') + '</span>';
+    updateProgress();
+  });
+}
+
 function keyboardTabs(tablist, select) {
   tablist.addEventListener('keydown', event => {
     if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
