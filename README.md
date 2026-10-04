@@ -26,6 +26,8 @@ Native details/summary controls keep work descriptions usable without JavaScript
 
 Prepared on 4 October 2026 from the supplied A.T Matrix Studio website source, its archived Kelvin profile photograph, the ARGUS collaboration overview, and Athenaestus OS README and architecture notes. The live studio URL could not be retrieved during initial research, so the local website source was used. Experience dates reflect that supplied profile and should be kept current by the owner.
 
+The ongoing HKU RoboCPS Lab Research Assistant role appears first in the journey. Its scope is based on the official RoboCPS Lab profile and the owner’s local wheelchair sensing, onboard-computing mount, mobile-platform lift and manipulation design materials.
+
 ARGUS imagery is labelled as a cockpit concept or archived demonstration. ARGUS remains a research prototype; cross-platform control is not presented as commercially validated. Athenaestus OS was removed from the portfolio at the owner's request.
 
 The ARGUS native CAD references come from the supplied collaboration repository's cockpit/cad folder. The model shown under the studio entry is the supplied robot-puppy V0.1 packaging and styling draft; it is explicitly not production-ready or print-ready. The HKU exhibition image and related dual-arm video come from the studio's website assets. Entries without verified role-specific files use work summaries derived from the supplied profile; no research papers, datasets, institution-owned CAD or student work have been invented or attached.

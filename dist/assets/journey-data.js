@@ -1,5 +1,32 @@
 export const journeys = [
   {
+    "id": "robocps",
+    "period": "ONGOING",
+    "organisation": "The University of Hong Kong",
+    "role": "Research Assistant · RoboCPS Lab",
+    "category": "RESEARCH",
+    "intro": "Building robotic systems where mechanical design, sensing and computation meet.",
+    "work": [
+      "Developing mechanical and system integrations for cyber-physical robotic platforms.",
+      "Designing mounts and assemblies that bring LiDAR sensing and onboard computing onto mobile systems.",
+      "Prototyping lifting and manipulation hardware for research robots, from CAD through physical integration."
+    ],
+    "focus": [
+      "Cyber-physical systems",
+      "Robotic platforms",
+      "Mechanical integration"
+    ],
+    "artifacts": [
+      {
+        "type": "website",
+        "title": "HKU RoboCPS Lab",
+        "url": "https://cps.hku.hk/",
+        "caption": "Cyber-Physical Systems Lab at The University of Hong Kong."
+      }
+    ],
+    "logo": "assets/organizations/hku.webp"
+  },
+  {
     "id": "studio",
     "period": "ONGOING",
     "organisation": "A.T Matrix Studio",
