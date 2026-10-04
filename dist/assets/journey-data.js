@@ -60,6 +60,12 @@ export const journeys = [
         "title": "HKU / EMSD demonstration",
         "src": "assets/media/hku-exhibition.webp",
         "caption": "Bimanual leader-arm robotics presented at an HKU exhibition at EMSD Headquarters, as documented in the studio’s project archive."
+      },
+      {
+        "type": "image",
+        "title": "Class photo",
+        "src": "assets/media/hku-class-photo.png",
+        "caption": "A group photo from my teaching work at HKU."
       }
     ],
     "logo": "assets/organizations/hku.webp"
