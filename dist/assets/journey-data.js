@@ -94,26 +94,6 @@ export const journeys = [
         "src": "assets/media/cityu-prototype-demo.mp4",
         "poster": "assets/media/cityu-prototype.png",
         "caption": "A prototype demonstration from my research assistant work at City University of Hong Kong."
-      },
-      {
-        "type": "notes",
-        "title": "Experimental systems",
-        "heading": "From a physical process to usable data",
-        "sections": [
-          {
-            "title": "Control",
-            "text": "Embedded control connects the experimental hardware with the test procedure."
-          },
-          {
-            "title": "Observe",
-            "text": "Sensor fusion and real-time acquisition support monitoring of the manufacturing process."
-          },
-          {
-            "title": "Investigate",
-            "text": "Automated tests provide a repeatable basis for comparing process behaviour."
-          }
-        ],
-        "caption": "Experimental systems for metal additive-manufacturing research."
       }
     ],
     "logo": "assets/organizations/cityu.png"
