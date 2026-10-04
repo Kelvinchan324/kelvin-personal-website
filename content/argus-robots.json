@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Robot-AR",
+    "type": "BIMANUAL MOBILE ROBOT",
+    "description": "A large wheeled platform with two arms, combining mobile movement and manipulation."
+  },
+  {
+    "name": "Aloha Mini",
+    "type": "COMPACT DUAL-ARM ROBOT",
+    "description": "A compact mobile robot with two arms for exploring coordinated manipulation and teleoperation."
+  },
+  {
+    "name": "Bimanual Bunker Mini",
+    "type": "TRACKED INSPECTION ROBOT",
+    "description": "A tracked base, lifting mechanism and two arms, designed for industrial inspection tasks."
+  },
+  {
+    "name": "Open Duck Mini",
+    "type": "BIPED ROBOT",
+    "description": "A small two-legged platform for exploring walking and expressive embodied interaction."
+  },
+  {
+    "name": "Pupper V3",
+    "type": "OPEN-SOURCE QUADRUPED",
+    "description": "A four-legged robotics platform for experimenting with locomotion, control and AI."
+  },
+  {
+    "name": "Unitree Go2",
+    "type": "QUADRUPED · dimOS",
+    "description": "A quadruped platform for perception and inspection, with dimOS as the planned ARGUS software connection."
+  }
+]
