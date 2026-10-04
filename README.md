@@ -53,3 +53,7 @@ ARGUS now uses the owner-supplied cockpit image with its background removed, sav
 The opening portrait cycles between the CERN and owner-supplied graduation photos every five seconds with a one-second fade. Photo selectors and a pause button provide manual control; reduced-motion preferences disable automatic playback by default, and playback suspends while the page is hidden.
 
 DDC Academy includes three owner-supplied photos enhanced using the built-in image tool, saved under `dist/assets/media/ddc-*-enhanced.png`. Prompts requested conservative photographic enhancement/upscaling, preserving identities, poses, equipment, composition and existing writing without inventing details. These are AI-enhanced images, not original camera files. Generated dimensions: circuit lesson 1448×1086 (clarity enhancement only; the tool did not honor the requested larger size), laboratory visit 1825×862, satellite lesson 1719×915. Fine lettering and facial details may differ from the source.
+
+## Awards
+
+Awards and scholarship names are transcribed from the owner’s archived `Chan_Chi_Kit_CV.pdf`, Awards & Achievements section. Robotics results are identified as team awards. The CV does not give years for Meituan or AERC, so those cards omit dates. `content/awards.json` records the content; the awards markup is in `dist/index.html`.
