@@ -133,26 +133,6 @@
         "title": "Satellite lesson",
         "src": "assets/media/ddc-satellites-enhanced.png",
         "caption": "Introducing communication satellites in a DDC Academy class."
-      },
-      {
-        "type": "notes",
-        "title": "Mission-to-prototype workflow",
-        "heading": "Learn by building the complete mission",
-        "sections": [
-          {
-            "title": "01 / Define",
-            "text": "Start with the mission, the measurements it needs and the constraints on the satellite."
-          },
-          {
-            "title": "02 / Integrate",
-            "text": "Combine sensors, electronics, a PCB and a physical structure into a prototype."
-          },
-          {
-            "title": "03 / Validate",
-            "text": "Calibrate the measurements and test the system under relevant environmental conditions."
-          }
-        ],
-        "caption": "From mission concepts to sensor integration, prototyping and environmental testing."
       }
     ],
     "logo": "assets/organizations/ddc.png"
