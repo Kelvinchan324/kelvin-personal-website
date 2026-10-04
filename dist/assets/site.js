@@ -49,18 +49,7 @@ function keyboardTabs(tablist, select) {
     select(tabs[index]); tabs[index].focus();
   });
 }
-const projectTabs = document.querySelector('.media-toolbar');
-function selectProjectTab(button) {
-  projectTabs.querySelectorAll('[role="tab"]').forEach(tab => {
-    const active = tab === button;
-    tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1;
-    const panel = document.getElementById(tab.getAttribute('aria-controls'));
-    panel.hidden = !active;
-    if (!active) panel.querySelectorAll('video').forEach(video => video.pause());
-  });
-}
-projectTabs.addEventListener('click', event => { const button = event.target.closest('[role="tab"]'); if (button) selectProjectTab(button); });
-keyboardTabs(projectTabs,selectProjectTab);
+
 
 const create = (tag, className, text) => { const node = document.createElement(tag); if(className) node.className = className; if(text) node.textContent = text; return node; };
 const externalLink = (label,url,className='artifact-action') => { const link=create('a',className,label); link.href=url; link.target='_blank'; link.rel='noopener noreferrer'; return link; };

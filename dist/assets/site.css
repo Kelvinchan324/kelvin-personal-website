@@ -38,3 +38,6 @@
 @media(max-width:380px){.header .wordmark small{display:none}.header .wordmark{gap:6px;font-size:12px}.header .avatar-brand{width:30px;height:30px}.header .nav-wrap{gap:4px}.header .menu-toggle{padding:8px}.header .theme-toggle{width:30px}.timeline .organization-heading{align-items:flex-start;flex-direction:column}}
 
 .website-logo{display:block;width:min(100%,320px);height:160px;object-fit:contain;background:#fff;padding:16px;margin-bottom:24px;border-radius:4px}
+
+.argus-cockpit-view{display:flex;align-items:center;justify-content:center;min-width:0;padding:24px;background:radial-gradient(ellipse at center,var(--blue),transparent 72%)}.argus-cockpit-view img{display:block;width:100%;height:auto;max-height:680px;object-fit:contain}.argus-current .project-grid{align-items:center}.argus-current .project-copy{padding:40px}.argus-current .project-copy h4{font-size:clamp(32px,4vw,54px)}
+@media(max-width:760px){.argus-cockpit-view{padding:20px}.argus-current .project-copy{padding:24px}.argus-cockpit-view img{max-height:480px}}
