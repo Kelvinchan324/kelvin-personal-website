@@ -189,24 +189,16 @@
     ],
     "artifacts": [
       {
-        "type": "notes",
-        "title": "Materials & mechanisms",
-        "heading": "Design the experiment, then interrogate the material",
-        "sections": [
-          {
-            "title": "Actuation",
-            "text": "Experimental platforms connect soft-material behaviour to robotic motion."
-          },
-          {
-            "title": "Fabrication",
-            "text": "Composite fabrication methods are part of the design of the actuator itself."
-          },
-          {
-            "title": "Alignment",
-            "text": "Magnetic fields provide a way to investigate and control material alignment."
-          }
-        ],
-        "caption": "Experimental platforms for soft actuators, composite fabrication and magnetic-field-driven material alignment."
+        "type": "image",
+        "title": "Experimental apparatus",
+        "src": "assets/physics/experimental-apparatus.png",
+        "caption": "The assembled laboratory apparatus used during undergraduate research in experimental physics."
+      },
+      {
+        "type": "image",
+        "title": "CAD design",
+        "src": "assets/physics/apparatus-cad.png",
+        "caption": "CAD development of the experimental apparatus before physical integration and testing."
       }
     ],
     "logo": "assets/organizations/hkust.svg"
