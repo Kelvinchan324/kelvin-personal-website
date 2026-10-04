@@ -89,6 +89,13 @@
     ],
     "artifacts": [
       {
+        "type": "video",
+        "title": "Prototype demonstration",
+        "src": "assets/media/cityu-prototype-demo.mp4",
+        "poster": "assets/media/cityu-prototype.png",
+        "caption": "A prototype demonstration from my research assistant work at City University of Hong Kong."
+      },
+      {
         "type": "notes",
         "title": "Experimental systems",
         "heading": "From a physical process to usable data",
