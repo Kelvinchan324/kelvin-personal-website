@@ -34,6 +34,7 @@
     "category": "TEACH",
     "intro": "Helping first-year engineering students move from an idea to a working system.",
     "work": [
+      "Designed the ENGG1101 Roboarm Contest competition rules and created the game-rules introduction video.",
       "Designing learning experiences in Raspberry Pi, AI, computer vision and machine learning.",
       "Mentoring robotics and embedded-system teams through integration, testing and iteration.",
       "Connecting classroom learning to hands-on robotics demonstrations, including bimanual control."
@@ -48,7 +49,9 @@
         "type": "website",
         "title": "ENGG1101 Roboarm Contest",
         "url": "https://activelearning.engg.hku.hk/engg1101/roboarm-contest",
-        "caption": "HKU Engineering Active Learning: ENGG1101 Roboarm Contest."
+        "caption": "My contribution: competition rules design and creation of the game-rules introduction video.",
+        "logo": "assets/organizations/roboarm-contest.png",
+        "logoAlt": "Roboarm Contest 2026/27 — Domination of the Nine Squares"
       },
       {
         "type": "image",

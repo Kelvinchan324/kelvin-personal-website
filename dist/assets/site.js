@@ -102,7 +102,9 @@ function renderArtifact(workspace, index) {
   } else if(artifact.type==='model') {
     showModel(panel,artifact);
   } else if(artifact.type==='website') {
-    const card=create('div','website-card');card.append(create('span','eyebrow','ON THE WEB'),create('h4','',artifact.title),create('p','',new URL(artifact.url).hostname));
+    const card=create('div','website-card');
+    if(artifact.logo) { const logo=create('img','website-logo');logo.src=artifact.logo;logo.alt=artifact.logoAlt || artifact.title;logo.loading='lazy';card.append(logo); }
+    card.append(create('span','eyebrow','ON THE WEB'),create('h4','',artifact.title),create('p','',new URL(artifact.url).hostname));
     const actions=create('div','artifact-actions');const preview=create('button','artifact-action','Load website here');preview.type='button';
     actions.append(externalLink('Open full website',artifact.url,'artifact-action accent'),preview);card.append(actions);panel.append(card);
     preview.addEventListener('click',()=>{
