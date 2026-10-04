@@ -41,3 +41,5 @@ The interactive GLB viewer uses Google's model-viewer 4.1.0, vendored in `dist/a
 ## Latest presentation updates
 
 The journey uses a vertical timeline with synchronized Expand all / Collapse all controls. ARGUS scope and integration status were checked against the current GitHub repository README on 4 October 2026: the cockpit is one component of the multi-robot telepresence and control project, Robot-AR has a software prototype, and the remaining platforms are at earlier integration stages. The white studio tile uses the supplied original black logo JPG. The header GitHub link is active; the LinkedIn icon awaits the owner’s profile URL and intentionally has no invented destination.
+
+The studio journey now retains only an external “Open Full website” button in its supporting-work area; its previous media tabs and embedded website option have been removed.

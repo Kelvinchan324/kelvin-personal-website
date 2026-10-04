@@ -21,43 +21,7 @@
         "type": "website",
         "title": "A.T Matrix Studio website",
         "url": "https://www.atmatrix-studio.com",
-        "caption": "The studio’s public website. Open the full site or load it here."
-      },
-      {
-        "type": "model",
-        "title": "Robot puppy · 3D concept",
-        "src": "assets/cad/robot-puppy-draft.glb",
-        "poster": "assets/media/robot-puppy.png",
-        "caption": "V0.1 packaging and styling concept. Nine-servo layout; hardware volumes are representative. An unvalidated design study, not a print-ready robot."
-      },
-      {
-        "type": "files",
-        "title": "ARGUS cockpit CAD",
-        "caption": "Original frame and seat references. These native SolidWorks files can be downloaded and opened in CAD software; they are not browser-renderable meshes or certified structural designs.",
-        "files": [
-          {
-            "title": "2020 aluminium profile · 01",
-            "src": "assets/cad/2020Altube_01.SLDPRT",
-            "format": "SLDPRT"
-          },
-          {
-            "title": "2020 aluminium profile · 02",
-            "src": "assets/cad/2020Altube_02.SLDPRT",
-            "format": "SLDPRT"
-          },
-          {
-            "title": "Seat and mounting dimensions",
-            "src": "assets/cad/chair_dimensions.SLDPRT",
-            "format": "SLDPRT"
-          }
-        ]
-      },
-      {
-        "type": "video",
-        "title": "Dual-arm teleoperation",
-        "src": "assets/media/dual-arm.mp4",
-        "poster": "assets/media/dual-arm.webp",
-        "caption": "Dual six-axis robotic-arm teleoperation demonstration from the studio’s video library."
+        "presentation": "link-only"
       }
     ],
     "logo": "assets/organizations/atmatrix-black.jpg"

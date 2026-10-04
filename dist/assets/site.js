@@ -124,6 +124,7 @@ function renderArtifact(workspace, index) {
 document.querySelectorAll('.journey-entry').forEach(details=>{
   const workspace=details.querySelector('.artifact-workspace');
   const tabs=workspace.querySelector('.artifact-tabs');
+  if (!tabs) { details.addEventListener('toggle', updateProgress); return; }
   const select=button=>renderArtifact(workspace,Number(button.dataset.artifact));
   tabs.addEventListener('click',event=>{const button=event.target.closest('[data-artifact]');if(button)select(button);});
   keyboardTabs(tabs,select);
