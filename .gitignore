@@ -1,0 +1,9 @@
+.sites-runtime/
+.openai/
+.sites-checkout*/
+node_modules/
+*.log
+*.tar.gz
+.env
+.env.*
+!.env.example
