@@ -22,7 +22,7 @@ function updateThemeLabel() {
 themeButton.addEventListener('click', () => {
   const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = theme;
-  try { localStorage.setItem('kc-theme', theme); } catch {}
+  try { localStorage.setItem('kc-theme-v2', theme); } catch {}
   updateThemeLabel();
 });
 updateThemeLabel();

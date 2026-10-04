@@ -1,6 +1,6 @@
 # Kelvin Chan — Personal Website
 
-A responsive personal portfolio focused on ARGUS, robotics research and engineering education. The visual system defaults to light mode with red, light blue and black; visitors can optionally select dark mode.
+A responsive personal portfolio focused on ARGUS, robotics research and engineering education. The visual system defaults to dark mode with red, light blue and black; visitors can optionally select light mode. The opening pairs Kelvin's photograph with his biography. The same photograph replaces the personal monogram in navigation and the favicon. The ARGUS cockpit composition now appears in Selected Work.
 
 ## Preview
 

@@ -59,7 +59,8 @@
         "poster": "assets/media/dual-arm.webp",
         "caption": "Dual six-axis robotic-arm teleoperation demonstration from the studio’s video library."
       }
-    ]
+    ],
+    "logo": "assets/organizations/atmatrix.png"
   },
   {
     "id": "hku",
@@ -92,7 +93,8 @@
         "poster": "assets/media/dual-arm.webp",
         "caption": "Related studio demonstration: human motion mapped to dual six-axis robotic arms. This clip is not labelled as footage from a specific class."
       }
-    ]
+    ],
+    "logo": "assets/organizations/hku.webp"
   },
   {
     "id": "cityu",
@@ -132,7 +134,8 @@
         ],
         "caption": "Experimental systems for metal additive-manufacturing research."
       }
-    ]
+    ],
+    "logo": "assets/organizations/cityu.png"
   },
   {
     "id": "ddc",
@@ -172,7 +175,8 @@
         ],
         "caption": "From mission concepts to sensor integration, prototyping and environmental testing."
       }
-    ]
+    ],
+    "logo": "assets/organizations/ddc.png"
   },
   {
     "id": "cern",
@@ -212,7 +216,8 @@
         ],
         "caption": "Research focus: autonomous localization and radiation sensing in high-energy physics environments."
       }
-    ]
+    ],
+    "logo": "assets/organizations/cern.jpg"
   },
   {
     "id": "physics",
@@ -252,7 +257,8 @@
         ],
         "caption": "Experimental platforms for soft actuators, composite fabrication and magnetic-field-driven material alignment."
       }
-    ]
+    ],
+    "logo": "assets/organizations/hkust.svg"
   },
   {
     "id": "hko",
@@ -292,7 +298,8 @@
         ],
         "caption": "Embedded monitoring for meteorological and radiation instrumentation, alongside STEM outreach."
       }
-    ]
+    ],
+    "logo": "assets/organizations/hko.png"
   },
   {
     "id": "robocon",
@@ -332,6 +339,7 @@
         ],
         "caption": "Mechanical design, embedded control and multidisciplinary integration for competition robotics."
       }
-    ]
+    ],
+    "logo": "assets/organizations/hkust.svg"
   }
 ]
