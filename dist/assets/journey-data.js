@@ -60,13 +60,6 @@ export const journeys = [
         "title": "HKU / EMSD demonstration",
         "src": "assets/media/hku-exhibition.webp",
         "caption": "Bimanual leader-arm robotics presented at an HKU exhibition at EMSD Headquarters, as documented in the studio’s project archive."
-      },
-      {
-        "type": "video",
-        "title": "Related teleoperation demo",
-        "src": "assets/media/dual-arm.mp4",
-        "poster": "assets/media/dual-arm.webp",
-        "caption": "Related studio demonstration: human motion mapped to dual six-axis robotic arms. This clip is not labelled as footage from a specific class."
       }
     ],
     "logo": "assets/organizations/hku.webp"
