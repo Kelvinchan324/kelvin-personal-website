@@ -143,3 +143,32 @@ expandAll.addEventListener('click', () => {
 });
 journeyEntries.forEach(entry => entry.addEventListener('toggle', syncExpandAll));
 syncExpandAll();
+
+const portrait = document.querySelector('.about-portrait');
+const portraitSlides = [...portrait.querySelectorAll('.portrait-slide')];
+const portraitSelectors = [...portrait.querySelectorAll('.portrait-select')];
+const portraitPlay = portrait.querySelector('.portrait-play');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let portraitIndex = 0;
+let portraitPlaying = !reducedMotion.matches;
+let portraitTimer;
+function showPortrait(index) {
+  portraitIndex = index;
+  portraitSlides.forEach((slide, i) => {
+    slide.classList.toggle('is-active', i === index);
+    slide.setAttribute('aria-hidden', String(i !== index));
+    portraitSelectors[i].setAttribute('aria-pressed', String(i === index));
+  });
+}
+function schedulePortrait() {
+  clearInterval(portraitTimer);
+  portraitPlay.setAttribute('aria-label', portraitPlaying ? 'Pause photo slideshow' : 'Play photo slideshow');
+  portraitPlay.textContent = portraitPlaying ? 'Ⅱ' : '▶';
+  if (portraitPlaying && !document.hidden) portraitTimer = setInterval(() => showPortrait((portraitIndex + 1) % portraitSlides.length), 5000);
+}
+portraitSelectors.forEach((button, index) => button.addEventListener('click', () => { showPortrait(index); schedulePortrait(); }));
+portraitPlay.addEventListener('click', () => { portraitPlaying = !portraitPlaying; schedulePortrait(); });
+document.addEventListener('visibilitychange', schedulePortrait);
+reducedMotion.addEventListener('change', () => { portraitPlaying = !reducedMotion.matches; schedulePortrait(); });
+portrait.querySelector('.portrait-controls').hidden = false;
+schedulePortrait();
