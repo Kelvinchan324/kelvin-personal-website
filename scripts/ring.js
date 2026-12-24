@@ -471,7 +471,7 @@ function go(target){
  if(trip){index=trip.to;trip=null}
  const count=curN(),st=curStep(),off=curOffset()
  let d=modM(target-index,count);if(d>count/2)d-=count
- if(!d||reduced.matches||!world||Math.abs(d)>1||wasMap){
+ if(!d||reduced.matches||!world||Math.abs(d)>pairStep()||wasMap){
   index+=d;modeIndex[mode]=modM(index,count);angle=index*st+off;arrival=performance.now();paint();return
  }
  trip={from:index,to:index+d,start:performance.now(),duration:mode==='journey'?5650:3200}

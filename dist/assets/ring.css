@@ -162,8 +162,8 @@ body .header{position:fixed;left:0;right:0}
 #chapter p{margin-bottom:14px;font-size:clamp(14px,1.15vw,17px);line-height:1.45;max-width:none}
 #ring #chapter .memory{position:relative;display:block;padding:14px 20px;overflow:hidden;width:100%;height:clamp(150px,27vh,260px);border-radius:14px;margin-bottom:14px;background:#ffffffeb;box-shadow:0 10px 26px #01061766}
 #ring #chapter .memory.is-photo{padding:0;background:#071322;border:2px solid #96e4ff88}
-#ring[data-mode="awards"] #chapter{left:3%;width:min(36.5vw,430px);padding:18px 20px 20px}
-#ring #chapter-pair{display:none;position:absolute;top:50%;transform:translateY(-50%);left:calc(3% + min(36.5vw,430px) + 18px);width:min(36.5vw,430px);padding:18px 20px 20px;border-radius:22px;background:linear-gradient(180deg,#041129c4,#030c1ee0);border:1px solid #ffd28444;backdrop-filter:blur(12px);box-shadow:0 20px 50px #000a1eb8;z-index:6;text-shadow:0 2px 18px #00132f}
+#ring[data-mode="awards"] #chapter{left:3.5%;width:min(31.5vw,395px);padding:18px 20px 20px}
+#ring #chapter-pair{display:none;position:absolute;top:50%;transform:translateY(-50%);left:auto;right:calc(min(18vw,224px) + 32px);width:min(31.5vw,395px);padding:18px 20px 20px;border-radius:22px;background:linear-gradient(180deg,#041129c4,#030c1ee0);border:1px solid #ffd28444;backdrop-filter:blur(12px);box-shadow:0 20px 50px #000a1eb8;z-index:6;text-shadow:0 2px 18px #00132f}
 #ring[data-mode="awards"]:not(.overview) #chapter-pair{display:block}
 #ring[data-mode="awards"] #chapter .memory.is-photo,#ring #chapter-pair .memory.is-photo{border-color:#ffd28499;height:clamp(190px,31vh,280px)}
 #ring #chapter-pair .memory{position:relative;display:block;padding:0;overflow:hidden;width:100%;border-radius:14px;margin-bottom:14px;background:#071322;border:2px solid #ffd28499;box-shadow:0 10px 26px #01061766}
