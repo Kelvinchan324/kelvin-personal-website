@@ -669,10 +669,10 @@ function build(){
  function alpineHeight(x,z){
   const r=Math.hypot(x,z)
   const n=Math.sin(x*.066+Math.sin(z*.13))*Math.cos(z*.096)+.44*Math.sin(z*.29+x*.155)+.21*Math.cos(x*.55-z*.45)
-  const innerRim=ease(clamp((r-55)/13))
-  const edgeDrop=ease(clamp((r-64)/4.5))
-  const h=-4-3*(1-ease(clamp((r-24)/5)))+Math.min(1,Math.abs(r-R)/12)*n*1.7+innerRim*(14+n*6.5)
-  return h-edgeDrop*12
+  const lakeBasin=1-ease(clamp((r-24)/6))
+  const outerSlope=ease(clamp((r-53)/15))
+  const gentleRoll=Math.min(1,Math.abs(r-R)/14)*n*1.25*(1-outerSlope*.7)
+  return -3.2-3.2*lakeBasin+gentleRoll-outerSlope*11.5
  }
  for(let ir=0;ir<=ringSegs;ir++){
   const r=alpineR*(ir/ringSegs)
@@ -756,12 +756,13 @@ function build(){
  pineGeo.setAttribute('uv',new T.BufferAttribute(mUv,2))
  pineGeo.setAttribute('normal',new T.BufferAttribute(mNrm,3))
  pineGeo.setIndex(mIdx);pineGeo.translate(0,.5,0)
- for(let i=0;i<1900;i++){
-  const a=rand()*tau,inInner=rand()<.42
-  const r=inInner?(29.5+rand()*9.5):(60.2+rand()*6.8)
-  const p=polar(a,r),y=alpineHeight(p.x,p.z),h=1.2+rand()*2.3
-  if(Math.abs(Math.sin(a*4))<.18&&r<R)continue
-  put(pineGeo,pineMat,polar(a,r,y-.2),h*.72,h,h*.72,rand()*tau,(rand()-.5)*.06)
+ // Keep alpine spruce trees cleanly in the inner lakeside valley (inside the CERN ring) so the outer edge opens straight onto stars & space
+ for(let i=0;i<1150;i++){
+  const a=rand()*tau
+  const r=29.2+rand()*10.2
+  const p=polar(a,r),y=alpineHeight(p.x,p.z),h=1.2+rand()*2.2
+  if(Math.abs(Math.sin(a*4))<.18)continue
+  put(pineGeo,pineMat,polar(a,r,y-.18),h*.72,h,h*.72,rand()*tau,(rand()-.5)*.06)
  }
  // 2. Deep-Space Photorealistic Astrophysics Backdrop OUTSIDE the outermost track (r > 68.5)
  const nebulaUniforms={uTime:{value:0}}
@@ -787,10 +788,10 @@ function build(){
    }`
  }))
  cosmicFloor.rotation.x=-Math.PI/2;cosmicFloor.position.y=-22
- // Subtle cosmic boundary ring where the Swiss alpine island meets outer space
- const gridGroup=new T.Group();gridGroup.position.y=-5.5;scene.add(gridGroup)
- for(const gr of [69.3,82]){
-  const gRing=mesh(new T.TorusGeometry(gr,.06,6,160),new T.MeshBasicMaterial({color:0x7868aa,transparent:true,opacity:.14}),gridGroup)
+ // Luminous celestial horizon rings bridging the accelerator rim into open deep space (completely unobstructed view of stars & cosmos)
+ const gridGroup=new T.Group();gridGroup.position.y=-3.8;scene.add(gridGroup)
+ for(const [gr,col,op] of [[58.5,0x66c8ff,.18],[64.0,0x8c82d8,.16],[69.3,0xffd782,.20],[82,0x7868aa,.12]]){
+  const gRing=mesh(new T.TorusGeometry(gr,.07,6,180),new T.MeshBasicMaterial({color:col,transparent:true,opacity:op}),gridGroup)
   gRing.rotation.x=Math.PI/2
  }
  // 3. Photorealistic Interstellar Gargantua-Style BLACK HOLE (Pitch-Black Event Horizon + Fibrous Fiery Accretion Disk + Lensed Einstein Arch)
