@@ -8,24 +8,11 @@ menu.addEventListener('click', () => {
   menu.setAttribute('aria-expanded', String(open));
   navigation.classList.toggle('open', open);
 });
-navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+document.addEventListener('pointerdown',event=>{if(!navigation.contains(event.target)&&!menu.contains(event.target))closeMenu()})
+document.querySelector('.header').querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 document.addEventListener('keydown', event => { if(event.key === 'Escape') closeMenu(); });
 document.querySelector('#year').textContent = new Date().getFullYear();
 
-const themeButton = document.querySelector('.theme-toggle');
-function updateThemeLabel() {
-  const dark = document.documentElement.dataset.theme === 'dark';
-  themeButton.setAttribute('aria-label', 'Switch to ' + (dark ? 'light' : 'dark') + ' mode');
-  themeButton.title = themeButton.getAttribute('aria-label');
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#0d131b' : '#f5f7fa';
-}
-themeButton.addEventListener('click', () => {
-  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = theme;
-  try { localStorage.setItem('kc-theme-v2', theme); } catch {}
-  updateThemeLabel();
-});
-updateThemeLabel();
 
 const progress = document.querySelector('.scroll-progress');
 let scrollPending = false;
@@ -45,7 +32,7 @@ if (selectedWorkToggle && selectedWorkContent) {
     const expanded = selectedWorkToggle.getAttribute('aria-expanded') === 'true';
     selectedWorkToggle.setAttribute('aria-expanded', String(!expanded));
     selectedWorkContent.hidden = expanded;
-    selectedWorkToggle.innerHTML = (expanded ? 'Show selected work' : 'Collapse selected work') + ' <span aria-hidden="true">' + (expanded ? '+' : '−') + '</span>';
+    selectedWorkToggle.innerHTML = (expanded ? 'Show projects' : 'Collapse projects') + ' <span aria-hidden="true">' + (expanded ? '+' : '−') + '</span>';
     updateProgress();
   });
 }
@@ -161,26 +148,75 @@ const portraitSlides = [...portrait.querySelectorAll('.portrait-slide')];
 const portraitSelectors = [...portrait.querySelectorAll('.portrait-select')];
 const portraitPlay = portrait.querySelector('.portrait-play');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let portraitIndex = 0;
-let portraitPlaying = !reducedMotion.matches;
-let portraitTimer;
-function showPortrait(index) {
-  portraitIndex = index;
-  portraitSlides.forEach((slide, i) => {
-    slide.classList.toggle('is-active', i === index);
-    slide.setAttribute('aria-hidden', String(i !== index));
-    portraitSelectors[i].setAttribute('aria-pressed', String(i === index));
-  });
+const coins=[...document.querySelectorAll('.flip-photo')]
+const surfaces=[...coins,portrait]
+let turns=0,portraitPlaying=false,portraitTimer
+function syncPhoto(){
+ const index=Math.abs(turns%2)
+ const zh=document.documentElement.lang.startsWith('zh')
+ for(const surface of surfaces){
+  surface.style.setProperty('--turn',turns*180+'deg')
+  surface.querySelectorAll('img').forEach((img,i)=>img.setAttribute('aria-hidden',String(i!==index)))
+ }
+ for(const coin of coins){
+  const label=zh?(index?'翻至 CERN 照片':'翻至畢業照'):(index?'Flip to CERN photo':'Flip to graduation photo')
+  coin.setAttribute('aria-label',label)
+  coin.title=label
+ }
+ portraitSelectors.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
 }
-function schedulePortrait() {
-  clearInterval(portraitTimer);
-  portraitPlay.setAttribute('aria-label', portraitPlaying ? 'Pause photo slideshow' : 'Play photo slideshow');
-  portraitPlay.textContent = portraitPlaying ? 'Ⅱ' : '▶';
-  if (portraitPlaying && !document.hidden) portraitTimer = setInterval(() => showPortrait((portraitIndex + 1) % portraitSlides.length), 5000);
+function schedulePortrait(){
+ clearInterval(portraitTimer)
+ portraitPlay.setAttribute('aria-label',portraitPlaying?'Pause photo slideshow':'Play photo slideshow')
+ portraitPlay.textContent=portraitPlaying?'Ⅱ':'▶'
+ if(portraitPlaying&&!document.hidden)portraitTimer=setInterval(()=>{turns++;syncPhoto()},5000)
 }
-portraitSelectors.forEach((button, index) => button.addEventListener('click', () => { showPortrait(index); schedulePortrait(); }));
-portraitPlay.addEventListener('click', () => { portraitPlaying = !portraitPlaying; schedulePortrait(); });
-document.addEventListener('visibilitychange', schedulePortrait);
-reducedMotion.addEventListener('change', () => { portraitPlaying = !reducedMotion.matches; schedulePortrait(); });
-portrait.querySelector('.portrait-controls').hidden = false;
-schedulePortrait();
+function turn(direction){
+ turns+=direction;portraitPlaying=false;schedulePortrait();syncPhoto()
+}
+window.addEventListener('portrait-turn',e=>turn(e.detail))
+for(const surface of surfaces){
+ let drag=null,ignoreClick=false
+ surface.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||e.target.closest('.portrait-controls'))return
+  ignoreClick=false
+  drag={x:e.clientX,y:e.clientY}
+  surface.setPointerCapture(e.pointerId)
+ })
+ surface.addEventListener('pointercancel',()=>{drag=null})
+ surface.addEventListener('pointerup',e=>{
+  if(!drag||!e.isPrimary)return
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+  drag=null
+  ignoreClick=Math.max(Math.abs(dx),Math.abs(dy))>10
+  if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy))turn(Math.sign(dx))
+ })
+ surface.addEventListener('click',e=>{
+  if(e.target.closest('.portrait-controls'))return
+  if(!ignoreClick||!e.detail)turn(1)
+  ignoreClick=false
+ })
+ surface.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault();e.stopPropagation()
+  if(!e.repeat)turn(e.key==='ArrowLeft'?-1:1)
+ })
+}
+let lastScroll=0,delta=0,flipped=false
+document.addEventListener('wheel',e=>{
+ if(e.ctrlKey||(!e.shiftKey&&Math.abs(e.deltaX)<=Math.abs(e.deltaY)))return
+ if(!e.target.closest('#portrait,.about-portrait'))return
+ e.preventDefault()
+ const now=performance.now()
+ if(now-lastScroll>180){delta=0;flipped=false}
+ lastScroll=now
+ delta+=(e.deltaX||e.deltaY)*(e.deltaMode?32:1)
+ if(!flipped&&Math.abs(delta)>22){turn(-Math.sign(delta));flipped=true}
+},{passive:false})
+portraitSelectors.forEach((button,i)=>button.onclick=()=>turn(i-Math.abs(turns%2)))
+portraitPlay.onclick=()=>{portraitPlaying=!portraitPlaying;schedulePortrait()}
+document.addEventListener('visibilitychange',schedulePortrait)
+document.querySelector('#archive').addEventListener('close',()=>{portraitPlaying=false;schedulePortrait()})
+new MutationObserver(syncPhoto).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+portrait.querySelector('.portrait-controls').hidden=false
+syncPhoto();schedulePortrait()

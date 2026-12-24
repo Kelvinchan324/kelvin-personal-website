@@ -1,0 +1,37 @@
+.playground{text-align:center;padding:64px 0 32px}
+.playground>p,.more p{color:var(--muted)}
+.playground h2,.reel h2{margin:0}
+#models{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:24px;background:var(--mist);overflow:hidden}
+#models button{min-width:0;background:transparent;border:0;padding:0 0 24px;font-size:clamp(14px,2vw,24px)}
+#models button:hover strong,.more summary:hover{color:var(--blue-strong)}
+#models button:focus-visible{outline-offset:-6px}
+.hero-duck{position:relative;width:100%;height:clamp(185px,36vw,470px);pointer-events:none}
+.hero-duck img,.hero-duck canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.hero-duck canvas,.hero-duck[data-ready] img{opacity:0}
+.hero-duck[data-ready] canvas{opacity:1}
+.switcher,.reel .shell{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;margin:24px auto}
+.switcher button:not(.primary),.reel button,#lab button{border:1px solid var(--line);background:var(--surface);padding:9px 16px;border-radius:40px}
+.switcher button:hover,.reel button:hover,#lab button:hover{border-color:var(--blue-strong)}
+#pair,.reel button{font:500 12px var(--mono)}
+#lab{width:98vw;height:96dvh;max-width:1600px;max-height:98dvh;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:8px;text-align:right}
+#lab::backdrop{background:#030919de}
+#lab iframe{display:block;width:100%;height:calc(100% - 48px);border:none}
+body:has(#lab[open]){overflow:hidden}
+.more summary{cursor:pointer;color:var(--blue-strong);font-weight:600;padding:10px 0}
+.more p{margin:12px 0}
+.platforms summary{padding:22px 32px;border-top:1px solid var(--line)}
+.reel{padding:26px 0 44px;background:#0c1424;color:#eef4fc}
+.reel .shell{justify-content:space-between}
+.reel h2{font-size:clamp(26px,4vw,46px)}
+.reel button{color:var(--ink)}
+.track{display:flex;overflow-x:auto;scrollbar-width:none}
+.track>div{display:flex;flex:none;animation:loop 48s linear infinite}
+.track:is(:hover,.paused,:focus-within)>div{animation-play-state:paused}
+.track:focus-within>div,.track.paused>div{animation:none}
+.track a{display:block;position:relative;width:clamp(245px,26vw,400px);aspect-ratio:1.5;margin-right:16px;border-radius:18px;overflow:hidden}
+.track img{width:100%;height:100%;object-fit:cover}
+.track span{position:absolute;inset:auto 0 0;padding:55px 18px 16px;background:linear-gradient(transparent,#030917f5);font-weight:600}
+@keyframes loop{to{transform:translateX(-100%)}}
+.contact{padding:40px 0;border-top:1px solid #ffffff20}
+.contact h2{font-size:clamp(30px,3vw,44px)}
+@media(max-width:600px){.switcher .primary{justify-content:center;width:100%}.playground{padding-top:38px}.header .nav-wrap{gap:4px}}

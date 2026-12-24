@@ -1,0 +1,236 @@
+#ring{position:relative;isolation:isolate;height:100svh;min-height:540px;margin-top:calc(-1 * var(--nav-h,64px) - 16px);background:linear-gradient(#07132e,#31588c);color:white;overflow:hidden;outline:none;touch-action:pan-y}
+#main #about{margin-top:0}
+#landscape,#ring-ui,#markers{position:absolute;inset:0}
+#landscape canvas{display:block;width:100%;height:100%}
+#ring-ui{pointer-events:none;background:linear-gradient(0deg,#020919eb,transparent 25%),linear-gradient(90deg,#04122bdd,transparent 55%)}
+#ring button,#ring a{pointer-events:auto;color:white;border:1px solid #b4ddff50;background:#051535c9;border-radius:32px;line-height:1.1;font:600 14px/1.2 var(--body);padding:12px 18px;cursor:pointer;backdrop-filter:blur(12px)}
+#ring button:hover,#ring a:hover,#ring button[aria-pressed=true]{background:#caf8ff;color:#04204c}
+#chapter{position:absolute;top:31%;left:6%;width:min(38%,500px);text-shadow:0 2px 18px #00132f}
+#chapter h2{font:700 clamp(42px,6vw,98px)/.99 var(--display);letter-spacing:-.06em;margin:14px 0 17px;color:white}
+#chapter p{font:500 clamp(16px,1.38vw,22px)/1.45 var(--body);margin:0 0 23px;color:#effaff;max-width:24em;text-wrap:balance}
+#chapter small,.pilot{font:600 12px/1.5 var(--mono,monospace);letter-spacing:.09em;text-transform:uppercase;color:#92f6ff}
+#chapter a{display:inline-flex;text-shadow:none}
+#chapter #go{background:#aaf8ff;color:#071b38;margin-right:8px;border-color:transparent}
+#chapter #go:hover{background:white}
+#flight{position:absolute;right:5%;top:calc(var(--nav-h,64px) + 36px);display:flex;gap:8px}
+#rail{position:absolute;bottom:4%;left:5%;width:90%}
+.pilot,.lineup,#waypoints{display:flex;align-items:center;justify-content:space-between}
+.pilot{margin-bottom:14px;color:#fff}
+#travel{color:#9decff}
+#waypoints{flex:1;position:relative;margin:0 18px}
+#waypoints:before{content:"";height:2px;background:linear-gradient(to right,#72efff var(--percent),#effaff5c var(--percent));position:absolute;left:4%;right:4%;top:10px}
+#waypoints button{background:none;border:0;border-radius:0;padding:2px 0;font-size:13px;backdrop-filter:none;width:12.5%;white-space:nowrap}
+#waypoints button:before{content:"";display:block;width:15px;height:15px;border-radius:100%;border:3px solid #a4b8d2;background:#0b1d30;margin:0 auto 9px;box-sizing:border-box}
+#waypoints button:is(:hover,[aria-current]){color:#9ffaff;background:transparent}
+#waypoints button:is(:hover,[aria-current]):before{box-shadow:0 0 15px #42e7ff;background:#dfffff;border-color:#61edff}
+#ring .lineup>button{padding:0;flex-shrink:0;width:46px;height:46px;font-size:23px}
+#markers button{position:absolute;transform:translate(-50%,-100%);font-size:12px;padding:7px 12px;white-space:nowrap}
+#markers button:after{content:"";position:absolute;left:50%;top:100%;height:20px;border-left:1px solid cyan}
+#ring.overview #chapter,#ring:not(.overview) #markers{display:none}
+#ring.overview #ring-ui{background:linear-gradient(0deg,#020919eb,transparent 24%)}
+
+@media(max-width:760px){
+#chapter{top:calc(var(--nav-h,60px) + 70px);left:6%;width:90%}
+#chapter h2{font-size:clamp(30px,8vw,44px);margin:6px 0}
+#chapter p{font-size:15px;max-width:27em;margin-bottom:11px}
+#chapter small,.pilot{font-size:10px;letter-spacing:.03em}
+#ring button,#ring a{padding:9px 12px;font-size:12px}
+#flight{top:calc(var(--nav-h,60px) + 23px)}
+#ring-ui{background:linear-gradient(#031532ed,transparent 67%,#010819da)}
+#waypoints{margin:0 8px;min-width:0}
+#ring #waypoints button{font-size:0;height:40px;padding:0}
+#waypoints button:before{margin:0 auto;width:12px;height:12px}
+#waypoints:before{top:19px}
+.pilot{margin-bottom:6px}
+#ring .lineup>button{width:39px;height:39px}
+#markers button{font-size:10px;padding:6px}
+
+}
+@media(max-height:640px){#chapter{top:23%}#chapter h2{font-size:32px}#chapter p{font-size:14px;margin-bottom:8px}#flight{top:90px}#rail{bottom:2%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html,body{overflow:hidden;overscroll-behavior:none;height:100%}
+body:has(#ring){padding:0}
+body .header{position:fixed;left:0;right:0}
+#main #ring{position:fixed;inset:0;margin:0;height:100dvh;min-height:0;touch-action:none;--nav-h:66px}
+#archive{position:fixed;inset:0;width:min(1160px,94vw);height:auto;max-height:86dvh;max-width:96vw;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:14px 16px 36px;overflow:auto;overscroll-behavior:contain}
+#archive::backdrop{background:#030c1b9c;backdrop-filter:blur(7px)}
+#archive>[hidden],#archive #stations{display:none!important}
+#archive>section,#archive #about{padding-block:18px;margin-top:0}
+#archive #dismiss{display:block;position:sticky;top:0;margin-left:auto;z-index:12;width:42px;height:42px;line-height:1;font-size:27px;border-radius:50%;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+#archive .journey-entry{scroll-margin-top:58px}
+#archive .reel{overflow:hidden}
+#ring #welcome{display:none}
+#ring.overview #welcome{display:grid;place-items:center;position:absolute;inset:0;align-content:center;gap:9px;text-shadow:0 2px 12px #000}
+#welcome strong{font:700 clamp(20px,3.4vw,62px)/1 var(--display);letter-spacing:-.04em}
+#ring #welcome button{background:#ddfbff;color:#102034;padding:10px 16px}
+#ring.overview #ring-ui{background:linear-gradient(#02081999,transparent 30%,transparent 70%,#010919df)}
+#flight{right:4%;top:94px;gap:6px}
+#ring #zoom-in,#ring #zoom-out{width:40px;padding:0;font-size:21px}
+#ring.overview #zoom-out{display:none}
+#ring #markers button{padding:6px 10px;font-size:12px}
+#ring #markers button[aria-current]{background:#affaff;color:#051831}
+#rail{bottom:3%}
+#ring #waypoints button{width:8.33%}
+#chapter{top:47%;transform:translateY(-50%);width:min(39%,490px);left:5%}
+#chapter h2{font-size:clamp(32px,min(4.2vw,6.2vh),72px);margin:10px 0}
+#chapter p{margin-bottom:15px;font-size:clamp(15px,1.3vw,21px)}
+#ring #chapter .memory{display:block;padding:0;overflow:hidden;width:min(26vw,38vh);height:clamp(110px,23vh,265px);border-radius:16px;margin-bottom:16px;background:#071322bb;box-shadow:0 12px 30px #01061760}
+.memory img{width:100%;height:100%;object-fit:contain;transition:transform .3s}
+.memory:hover img{transform:scale(1.06)}
+#ring #chapter button:not(.memory),#ring #chapter a{font-size:13px;padding:11px 14px}
+#pilot-drive{margin-left:6px}
+#ring-ui{background:linear-gradient(0deg,#020919f5,transparent 27%),linear-gradient(90deg,#021326ea,transparent 62%)}
+#ring.fallback #flight{display:none}
+#ring.fallback #chapter{opacity:1!important}
+@media(max-width:1120px){
+.header .header-socials{display:none}
+#ring #waypoints button{font-size:11px}
+#ring #chapter button:not(.memory),#ring #chapter a{font-size:12px;padding:9px}
+}
+@media(max-width:900px){
+#ring #waypoints button{font-size:0}
+#ring #waypoints button:before{margin-bottom:0}
+#ring #markers button{font-size:10px;padding:6px}
+#ring #chapter .memory{width:27vw;height:17vh}
+}
+@media(max-width:760px){
+#flight{top:80px}
+#chapter{top:132px;transform:none;width:90%;left:5%}
+#ring #chapter .memory{float:right;width:30%;height:clamp(84px,14vh,158px);margin:0 0 8px 10px;border-radius:10px}
+#chapter h2{font-size:clamp(24px,6vw,36px);margin:5px 0}
+#chapter p{font-size:14px;line-height:1.3;margin:5px 0 12px}
+#chapter small{font-size:9px}
+#ring #chapter button:not(.memory),#ring #chapter a{font-size:11px;padding:9px 10px}
+#ring #welcome button{font-size:11px;padding:7px 10px}
+#ring-ui{background:linear-gradient(#031532ed,transparent 68%,#010819da)}
+#archive{padding:10px 4px 18px}
+#waypoints button:before{height:9px;width:9px}
+#ring #markers button{font-size:10px;padding:5px 6px}
+#markers button:after{height:10px}
+#ring #flight button{font-size:12px;padding:8px 12px}
+#flight{right:5%}
+}
+@media(max-height:610px){
+#chapter{top:110px;transform:none}
+#ring #chapter .memory{float:right;width:27%;height:78px;margin:0 0 5px 6px}
+#chapter h2{font-size:23px}
+#chapter p{font-size:12px}
+#rail{bottom:1%}
+#flight{top:74px}
+#ring #flight button{padding:5px 9px}
+.pilot{display:none}
+}
+/* Map navigation */
+body .header{width:min(720px,calc(100% - 28px));padding:7px 10px;top:14px}
+.header .wordmark img{width:34px;height:34px}
+.header .menu-toggle,.header .quick{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;font:600 14px/1.2 var(--body);border-radius:40px}
+.header .quick:is(:hover,[aria-current]){background:var(--blue);color:var(--blue-strong)}
+.header #navigation{display:none;position:absolute;inset:calc(100% + 9px) 0 auto auto;width:min(300px,94vw);border-radius:20px;border:1px solid var(--line);padding:12px;background:var(--surface);box-shadow:0 20px 50px #0004;max-height:calc(100dvh - 95px);overflow:auto}
+.header #navigation.open{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.header #navigation a{padding:11px;font-size:14px}
+.header #navigation .header-socials{display:flex;grid-column:1/-1;gap:4px;border-top:1px solid var(--line);padding-block:6px}
+.header #navigation .header-socials a{padding:2px;width:32px;height:32px}
+.header #navigation select{min-width:0;text-align:center}
+#ring.overview #welcome{display:block}
+#ring.overview #ring-ui{background:linear-gradient(#010d2399,transparent 24%,transparent 76%,#010b23d6)}
+#inner-orbit,#ring #welcome #portrait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;aspect-ratio:1}
+#inner-orbit{width:calc(var(--diameter)*.53);outline:1px solid #c9faff7d;box-shadow:0 0 36px #009cd939,inset 0 0 30px #a5faff26}
+#ring #inner-orbit button{position:absolute;transform:translate(-50%,-50%);width:35%;aspect-ratio:1;border-radius:50%;padding:0;background:transparent;backdrop-filter:none;border:1px solid #bdeaff52;box-shadow:0 4px 14px #001b3940}
+#ring #inner-orbit button:hover,#ring #inner-orbit button:focus-visible{border-color:#affaff;box-shadow:0 0 20px #8cfaff8c}
+#ring #welcome #portrait{width:calc(var(--diameter)*.245);padding:0;border:3px solid #f8fcff;box-shadow:0 0 0 5px #2ce9ff67,0 8px 35px #01152ca1;overflow:hidden}
+#portrait img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+#portrait:hover img{transform:scale(1.1)}
+#ring #markers button{width:calc(var(--diameter)*.117);height:calc(var(--diameter)*.117);transform:translate(-50%,-50%);padding:0;border-radius:50%;background:#0c1d31;border:2px solid #effaffd9;box-shadow:0 3px 12px #001028ab;transition:scale .2s}
+#ring #markers button:after{display:none}
+#markers img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+#markers button span{position:absolute;top:95%;left:50%;transform:translateX(-50%);border-radius:24px;background:#05152bf5;color:#fff;padding:4px 9px;white-space:nowrap;font-size:clamp(10px,1.4vmin,14px);line-height:1.1}
+#ring #markers button:is([aria-current],:hover,:focus-visible){border-color:#8cfcff;box-shadow:0 0 0 4px #32dcff5e,0 0 22px #aafcff7d;z-index:2}
+#markers button:is([aria-current],:hover) span{background:#b8faff;color:#081932}
+#ring.overview #flight{top:80px;right:3%}
+#ring.overview #zoom-in,#ring.overview #map-mode,#ring.overview .lineup{display:none}
+#ring.overview .pilot{margin:0;justify-content:center}
+#ring.overview #pilot-name{display:none}
+#ring.overview #travel{font:600 15px var(--body);text-transform:none;letter-spacing:0;color:white}
+@media(max-width:680px){
+.header .menu-toggle,.header .quick{padding:9px 11px;font-size:13px}
+.header .wordmark img{display:none!important}
+.header .wordmark span{display:inline!important;font-size:12px}
+#markers button span{padding:3px 5px;font-size:10px}
+#ring #markers button{width:calc(var(--diameter)*.136);height:calc(var(--diameter)*.136)}
+#ring #welcome #portrait{border-width:2px}
+#ring.overview #flight{right:5%}
+}
+@media(max-width:365px){
+.header .menu-toggle,.header .quick{padding:9px 7px}
+.header .wordmark span{font-size:10px}
+}
+#archive.papers-only #work :is(.section-heading,.argus-current){display:none!important}
+#archive.papers-only .publications-block{margin-top:0;padding-top:0;border:none}
+/* Both photos turn on the same vertical axis. */
+#ring .identity .flip-photo,#ring #welcome #portrait{
+ position:relative;display:block;width:40%;aspect-ratio:1;flex-shrink:0;
+ padding:0;overflow:visible;perspective:750px;background:none;border:0;
+ box-shadow:none;backdrop-filter:none;cursor:ew-resize;touch-action:none;margin-bottom:1.5cqw
+}
+#ring #welcome #portrait{position:absolute;width:calc(var(--diameter)*.245);margin:0}
+#ring .flip-photo img,.opening .about-portrait>.portrait-slide{
+ backface-visibility:hidden;transform:rotateY(var(--turn,0deg));transition:transform .68s cubic-bezier(.36,.08,.17,1);
+ user-select:none;-webkit-user-drag:none;opacity:1;pointer-events:none
+}
+#ring .flip-photo img{
+ position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;
+ box-shadow:0 0 0 3px #efffff,0 0 0 7px #6af2ff66,0 10px 28px #001429aa;margin:0
+}
+#ring .flip-photo img:nth-child(2),.opening .about-portrait>.graduation-slide{transform:rotateY(calc(var(--turn,0deg) + 180deg))}
+#ring .flip-photo i{position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);background:#09223b;color:#c6faff;padding:1px 8px;border-radius:20px;font:600 16px/1.2 var(--body);border:1px solid #a5eeff}
+.opening .about-portrait{perspective:1050px;touch-action:pan-y;cursor:ew-resize;user-select:none}
+@media(max-width:680px){#ring .flip-photo i{font-size:12px;bottom:-7px;padding:0 5px}#ring .identity .flip-photo{width:44%;margin-bottom:3cqw}}
+@media(prefers-reduced-motion:reduce){#ring .flip-photo img,.opening .about-portrait>.portrait-slide{transition:none}}
+#ring:not(.overview) :is(#layers,#milestones),#ring.overview #autoplay{display:none}
+#ring.overview #ring-ui{background:radial-gradient(ellipse,#00153824,#02132b88 80%,#00102aec)}
+#ring.overview #flight{right:2%;top:86px}
+#ring.overview #flight :is(#zoom-in,#zoom-out){display:block;height:36px;width:36px;padding:0}
+#ring #layers{position:absolute;bottom:2.3%;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:6;padding:5px;background:#041128dc;border:1px solid #97d9ff47;border-radius:50px;white-space:nowrap;pointer-events:auto}
+#ring #layers button{border:none;padding:10px 16px;background:transparent}
+#ring #layers button:is([aria-pressed=true],:hover){color:#051a34;background:#a6f5ff}
+#ring.overview #rail{bottom:calc(2.3% + 61px)}
+#ring.overview #travel{font-size:13px;text-shadow:0 1px 6px black}
+#ring.overview :is(#milestones,#markers,#inner-orbit,#portrait,#bio-link){transition:opacity .35s}
+#ring.overview :is(#milestones,#markers){position:absolute;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--diameter);aspect-ratio:1;border:2px solid #ffdb8dba;border-radius:50%;box-shadow:0 0 14px #ffab3c47}
+#ring.overview #markers{width:calc(var(--diameter)*.693);border-color:#6afaffb0;box-shadow:0 0 16px #3cdfff66}
+#ring.overview #inner-orbit{width:calc(var(--diameter)*.386)}
+#ring.overview #inner-orbit button{width:31%}
+#ring.overview #welcome #portrait{width:calc(var(--diameter)*.174)}
+#ring.overview #bio-link{position:absolute;top:calc(50% + var(--diameter)*.095);left:50%;transform:translateX(-50%);font-size:clamp(10px,1.5vmin,15px);padding:4px 10px;white-space:nowrap}
+#ring.overview #markers button,#ring.overview #milestones button{position:absolute;transform:translate(-50%,-50%);width:calc(var(--diameter)*.091);height:calc(var(--diameter)*.091);padding:0;border:2px solid #acfcff;border-radius:50%;background:#041728;box-shadow:0 4px 10px #00133080}
+#ring.overview #milestones button{border-color:#ffd284;width:calc(var(--diameter)*.105);height:calc(var(--diameter)*.105)}
+#milestones img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+#ring.overview :is(#milestones,#markers) button span{position:absolute;left:50%;top:88%;transform:translateX(-50%);padding:3px 7px;white-space:nowrap;border-radius:20px;background:#04172ff2;color:white;font-size:clamp(10px,1.45vmin,14px)}
+#ring.overview #milestones button span{background:#302113;color:#ffe1ab}
+#ring.overview :is(#milestones,#markers) button:is(:hover,:focus-visible){box-shadow:0 0 0 4px #fff9,0 0 22px #fff}
+#ring:is([data-level="0"],[data-level="1"],[data-level="2"]) #milestones,
+#ring:is([data-level="0"],[data-level="1"]) #markers,
+#ring[data-level="0"] #inner-orbit{opacity:0;visibility:hidden}
+#ring[data-level="0"] #bio-link{font-size:18px;padding:10px 20px}
+#ring #waypoints button{width:11.1%}
+.project-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.project-links a{background:var(--blue);color:var(--blue-strong);padding:9px 14px;border-radius:28px;font-weight:600}
+@media(max-width:680px){
+#ring #layers{gap:0;padding:3px}
+#ring #layers button{font-size:clamp(10px,3vw,13px);padding:10px 2.3vw}
+#ring.overview #rail{bottom:calc(2.3% + 51px)}
+#ring.overview :is(#milestones,#markers) button span{font-size:9px;padding:2px 4px}
+#ring.overview #bio-link{font-size:9px;padding:3px 6px;top:calc(50% + var(--diameter)*.093)}
+#ring.overview #portrait i{display:none}
+}
+#ring.overview #markers button:last-child img{background:white;object-fit:contain;padding:8%}
+#ring.overview #markers button:last-child{background:white}
+#ring.overview #bio-link{z-index:2}
+#ring.overview[data-level="3"] #zoom-out,#ring.overview[data-level="0"] #zoom-in{opacity:.45}
+#ring.overview[data-level="0"] #bio-link{top:calc(50% + var(--diameter)*.103)}
+#ring.overview #welcome #portrait{z-index:2}
+@media(max-height:670px){#ring.overview #rail{display:none}}
+
+
+
+

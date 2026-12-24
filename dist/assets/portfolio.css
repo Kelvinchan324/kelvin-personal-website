@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg:#f2f6fa; --ink:#0d1526; --muted:#4e5e78; --line:#0d15261f;
+  --blue:#eaf2fc; --blue-line:#1a5cff55; --blue-strong:#1a5cff;
+  --glass:#ffffffca; --mist:radial-gradient(ellipse at 32% 48%,#f7fbff,#dce7f3 56%,#cddced);
+  --body:var(--display); --mono:'JetBrains Mono',monospace;
+  --shadow:0 8px 30px #0a163017;
+}
+:root[data-theme=dark] {
+  --bg:#070b12; --surface:#0e1522; --ink:#eef4fc; --muted:#9fb0c9; --line:#94b2e024;
+  --blue:#14223a; --blue-line:#60a5fa66; --blue-strong:#60a5fa;
+  --glass:#0c121ecf; --mist:radial-gradient(ellipse at 32% 48%,#1a2c4a,#0d1627 52%,#070b12);
+}
+:root[data-theme] {--red:var(--blue-strong)}
+body {padding-top:16px}
+.shell,.header {width:min(1200px,calc(100% - 48px));margin-inline:auto}
+.header {top:16px;padding:8px 12px 8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(18px);box-shadow:var(--shadow);gap:10px}
+.nav-contact,.button,.artifact-action,.menu-toggle,.selected-work-toggle,.expand-all,.work-state-key>*,.tags span,.status,.expand-icon {border-radius:999px}
+.header .nav-contact,.primary,:root[data-theme=dark] .primary,.contact .primary {background:#1a5cff;color:white;border:0;font-weight:600}
+.header .nav-contact {padding:9px 15px}
+.header .nav-contact span {color:inherit}
+.header .nav-contact:hover,.button.primary:hover {background:#1049db;box-shadow:0 6px 20px #1a5cff33}
+.opening {position:relative;isolation:isolate;margin-top:-84px;padding-top:clamp(125px,12vw,174px);padding-bottom:clamp(52px,7vw,100px)}
+.opening::before,.opening::after {content:'';position:absolute;inset:0 calc(50% - 50vw);z-index:-1;pointer-events:none}
+main {overflow-x:clip}
+.opening::before {background:var(--mist)}
+.opening::after {background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;opacity:.34;mask-image:radial-gradient(ellipse,#000,transparent)}
+.opening .about-portrait {border-radius:24px;overflow:hidden;box-shadow:0 22px 55px #07163238;width:100%}
+.opening .about-portrait>img {display:block}
+.opening h1,h2,.project-heading h3,.publications-intro h3 {font-weight:700;letter-spacing:-.055em;line-height:1.04}
+.opening h1 {font-size:clamp(34px,4.25vw,60px);text-wrap:balance}
+.eyebrow,.outline-text {color:var(--blue-strong)}
+.featured-project,.publications-block,.artifact-workspace,.award-photo-card,.award-scholarship {border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.featured-project[data-work-state] .project-heading {border-top:0}
+.status {padding:7px 12px;background:var(--blue);color:var(--blue-strong)}
+.argus-current .argus-cockpit-view {background:var(--mist)}
+.argus-robot-card,.publication-card,.morphspine-platform-card {border:1px solid var(--line);border-radius:14px}
+.work-state-key>* {justify-content:center}
+.work-state-key .is-current,.work-state-key .is-future {border:1px solid var(--blue-line);background:var(--blue);color:var(--blue-strong)}
+.work-state-key .is-past {opacity:1}
+.journey-entry,.journey-entry summary {border-radius:14px}
+.journey-entry[open] summary {background:var(--blue)}
+.contact {background:radial-gradient(ellipse at 20% 120%,#1a3870,#0c1424 72%);border:0}
+.contact em,.contact .eyebrow {color:#80b7ff}
+@media(max-width:900px){
+  .nav-wrap,nav {gap:10px}
+  .wordmark small {display:none}
+  .header nav a {font-size:12px}
+  .header .nav-contact span {display:none}
+}
+@media(max-width:780px){
+  .shell,.header {width:calc(100% - 28px)}
+  .header {padding:8px 10px;top:10px}
+  .menu-toggle {display:block;background:var(--blue);border:0;padding:8px 10px;font-size:13px}
+  .header nav {display:none;position:absolute;inset:calc(100% + 8px) 0 auto;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+  .header nav.open {display:flex;flex-direction:column;align-items:stretch}
+  .header nav a {padding:10px 16px;font-size:15px}
+  .opening {grid-template-columns:1fr;gap:32px;padding-top:116px}
+  .opening .about-portrait {max-width:100%}
+  .opening .about-portrait>img:first-child {height:clamp(300px,90vw,440px);object-position:center 30%}
+  .opening h1 {font-size:clamp(32px,8vw,46px)}
+  .work-state-key {display:flex;flex-wrap:wrap}
+  .project-heading {flex-wrap:wrap}
+}
+@media(max-width:420px){
+  .nav-wrap,.wordmark {gap:4px}
+  .wordmark {font-size:10px}
+  .header .avatar-brand {width:30px;height:30px}
+  .header-socials a {width:23px}
+}
