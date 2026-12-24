@@ -2,15 +2,17 @@ import { journeys } from './journey-data.js';
 
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
-function closeMenu() {menu.setAttribute('aria-expanded','false'); navigation.classList.remove('open');}
-menu.addEventListener('click', () => {
-  const open = menu.getAttribute('aria-expanded') !== 'true';
-  menu.setAttribute('aria-expanded', String(open));
-  navigation.classList.toggle('open', open);
-});
-document.addEventListener('pointerdown',event=>{if(!navigation.contains(event.target)&&!menu.contains(event.target))closeMenu()})
-document.querySelector('.header').querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-document.addEventListener('keydown', event => { if(event.key === 'Escape') closeMenu(); });
+function closeMenu() { if (!menu || !navigation) return; menu.setAttribute('aria-expanded','false'); navigation.classList.remove('open'); }
+if (menu && navigation) {
+  menu.addEventListener('click', () => {
+    const open = menu.getAttribute('aria-expanded') !== 'true';
+    menu.setAttribute('aria-expanded', String(open));
+    navigation.classList.toggle('open', open);
+  });
+  document.addEventListener('pointerdown',event=>{if(!navigation.contains(event.target)&&!menu.contains(event.target))closeMenu()})
+  document.querySelector('.header').querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', event => { if(event.key === 'Escape') closeMenu(); });
+}
 document.querySelector('#year').textContent = new Date().getFullYear();
 
 
@@ -92,7 +94,8 @@ function renderArtifact(workspace, index) {
   } else if(artifact.type==='website') {
     const card=create('div','website-card');
     if(artifact.logo) { const logo=create('img','website-logo');logo.src=artifact.logo;logo.alt=artifact.logoAlt || artifact.title;logo.loading='lazy';card.append(logo); }
-    card.append(create('span','eyebrow','ON THE WEB'),create('h4','',artifact.title),create('p','',new URL(artifact.url).hostname));
+    const hostLabel=/^https?:/.test(artifact.url)?new URL(artifact.url).hostname:'Archived on this site · '+artifact.url;
+    card.append(create('span','eyebrow',/^https?:/.test(artifact.url)?'ON THE WEB':'ARCHIVED PAGE'),create('h4','',artifact.title),create('p','',hostLabel));
     const actions=create('div','artifact-actions');const preview=create('button','artifact-action','Load website here');preview.type='button';
     actions.append(externalLink('Open full website',artifact.url,'artifact-action accent'),preview);card.append(actions);panel.append(card);
     preview.addEventListener('click',()=>{
@@ -150,7 +153,7 @@ const portraitPlay = portrait.querySelector('.portrait-play');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const coins=[...document.querySelectorAll('.flip-photo')]
 const surfaces=[...coins,portrait]
-let turns=0,portraitPlaying=false,portraitTimer
+let turns=0,portraitPlaying=!reducedMotion.matches,portraitTimer
 function syncPhoto(){
  const index=Math.abs(turns%2)
  const zh=document.documentElement.lang.startsWith('zh')
@@ -159,7 +162,7 @@ function syncPhoto(){
   surface.querySelectorAll('img').forEach((img,i)=>img.setAttribute('aria-hidden',String(i!==index)))
  }
  for(const coin of coins){
-  const label=zh?(index?'翻至 CERN 照片':'翻至畢業照'):(index?'Flip to CERN photo':'Flip to graduation photo')
+  const label=zh?'關於我':'About Me'
   coin.setAttribute('aria-label',label)
   coin.title=label
  }
@@ -169,10 +172,10 @@ function schedulePortrait(){
  clearInterval(portraitTimer)
  portraitPlay.setAttribute('aria-label',portraitPlaying?'Pause photo slideshow':'Play photo slideshow')
  portraitPlay.textContent=portraitPlaying?'Ⅱ':'▶'
- if(portraitPlaying&&!document.hidden)portraitTimer=setInterval(()=>{turns++;syncPhoto()},5000)
+ if(portraitPlaying&&!document.hidden&&!reducedMotion.matches)portraitTimer=setInterval(()=>{turns++;syncPhoto()},4500)
 }
 function turn(direction){
- turns+=direction;portraitPlaying=false;schedulePortrait();syncPhoto()
+ turns+=direction;syncPhoto()
 }
 window.addEventListener('portrait-turn',e=>turn(e.detail))
 for(const surface of surfaces){
@@ -193,7 +196,13 @@ for(const surface of surfaces){
  })
  surface.addEventListener('click',e=>{
   if(e.target.closest('.portrait-controls'))return
-  if(!ignoreClick||!e.detail)turn(1)
+  if(!ignoreClick||!e.detail){
+   if(surface.id==='portrait'){
+    document.querySelector('#bio-link')?.click()
+   }else{
+    turn(1)
+   }
+  }
   ignoreClick=false
  })
  surface.addEventListener('keydown',e=>{
@@ -216,7 +225,7 @@ document.addEventListener('wheel',e=>{
 portraitSelectors.forEach((button,i)=>button.onclick=()=>turn(i-Math.abs(turns%2)))
 portraitPlay.onclick=()=>{portraitPlaying=!portraitPlaying;schedulePortrait()}
 document.addEventListener('visibilitychange',schedulePortrait)
-document.querySelector('#archive').addEventListener('close',()=>{portraitPlaying=false;schedulePortrait()})
+document.querySelector('#archive').addEventListener('close',()=>{schedulePortrait()})
 new MutationObserver(syncPhoto).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
 portrait.querySelector('.portrait-controls').hidden=false
 syncPhoto();schedulePortrait()

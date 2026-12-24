@@ -6,7 +6,7 @@ for(const name of fs.readdirSync(root+'/public/images').filter(n=>/^airb-fleet\.
  fs.copyFileSync(root+'/public/images/'+name,out+'/images/'+name)
 fs.cpSync(root+'/public/mujoco',out+'/mujoco',{recursive:true})
 fs.copyFileSync(root+'/src/app/globals.css',out+'/sim.css')
-esbuild.build({entryPoints:['scripts/ring.js','scripts/fleet.jsx','scripts/simulator.jsx'],bundle:true,minify:true,jsx:'automatic',format:'esm',splitting:true,outdir:out,nodePaths:[root+'/node_modules'],alias:{'@':root+'/src'},plugins:[{name:'portfolio',setup(b){
+esbuild.build({entryPoints:['scripts/ring.js','scripts/fleet.jsx','scripts/simulator.jsx','scripts/custom-sim.js'],bundle:true,minify:true,jsx:'automatic',format:'esm',splitting:true,outdir:out,nodePaths:[root+'/node_modules'],alias:{'@':root+'/src'},plugins:[{name:'portfolio',setup(b){
  b.onLoad({filter:/HeroDuck\.tsx$|UnitreeGo2MujocoSim\.tsx$/},({path:file})=>({
  loader:'tsx',contents:fs.readFileSync(file,'utf8').replaceAll('/images/','robots/images/').replaceAll('/mujoco/','./mujoco/').replace('dynamicImport("./mujoco/mujoco_wasm.js")','dynamicImport(new URL("./mujoco/mujoco_wasm.js",location.href).href)').replace(/\{activeMeta.isDeveloping\s*\? tLocale[^}]*?Waitlist[\s\S]*?預約[^\n]+/,'Back to robots')
  .replace('setTelemetry({','window.dispatchEvent(new CustomEvent("tour-motion",{detail:{id:curRobot,moving:curRobot==="so101"?curAction==="grip":curAction==="drive"&&Math.abs(cmdFwd)>0.01, distance:actInst.getDistance()}})); setTelemetry({')

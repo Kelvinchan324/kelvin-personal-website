@@ -10,7 +10,242 @@ function apply(){
 theme.onchange=()=>{localStorage.setItem('appearance',theme.value);apply()}
 system.addEventListener('change',apply)
 apply()
-setTimeout(()=>$('#intro')?.remove(),2450)
+// Starry background + flying counter-rotating particles & LHC collision burst on #intro loading screen
+const introEl=$('#intro'),introCanvas=$('#intro-canvas')
+let introRaf=0
+if(introEl&&introCanvas&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const ctx=introCanvas.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1)
+ const w=innerWidth,h=innerHeight
+ introCanvas.width=w*dpr;introCanvas.height=h*dpr;ctx.scale(dpr,dpr)
+ const cx=w/2,cy=h/2
+ const starColors=['#ffffff','#b8dcff','#ffe6b3','#d8baff']
+ const stars=Array.from({length:200},()=>({
+  x:Math.random()*w,y:Math.random()*h,r:.5+Math.random()*1.6,
+  a:.25+Math.random()*.75,tw:1.5+Math.random()*3.5,ph:Math.random()*6.28,
+  c:starColors[Math.floor(Math.random()*starColors.length)]
+ }))
+ const sparks=[],waves=[]
+ function burst(){
+  waves.push({r:8,alpha:1})
+  const cols=['#78faff','#ffd269','#ff7be5','#ffffff','#6ea8ff']
+  for(let i=0;i<54;i++){
+   const ang=Math.random()*Math.PI*2,spd=2.8+Math.random()*8.5
+   const curve=(Math.random()-.5)*.055
+   sparks.push({x:cx,y:cy,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,curve,life:1,decay:.016+Math.random()*.02,c:cols[i%cols.length],w:1.1+Math.random()*1.8,pts:[[cx,cy]]})
+  }
+ }
+ let collided1=false,collided2=false
+ const t0=performance.now()
+ function frame(now){
+  if(!introEl.isConnected)return
+  const t=(now-t0)/1000
+  ctx.clearRect(0,0,w,h)
+  // Twinkling deep-space stars
+  for(const s of stars){
+   ctx.globalAlpha=s.a*(.55+.45*Math.sin(t*s.tw+s.ph))
+   ctx.fillStyle=s.c;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill()
+  }
+  ctx.globalAlpha=1
+  // Two counter-flying particle beams accelerating toward center for two collisions (0.65s & 1.45s)
+  for(const [hitT,offY] of [[.65,0],[1.45,0]]){
+   const dt=hitT-t
+   if(dt>0&&dt<.65){
+    const prog=1-dt/.65,easeP=prog*prog
+    const span=Math.max(w,h)*.55
+    const xL=cx-span*(1-easeP),xR=cx+span*(1-easeP)
+    // Left cyan proton beam
+    const gL=ctx.createLinearGradient(xL-95,cy+offY,xL,cy+offY)
+    gL.addColorStop(0,'rgba(120,250,255,0)');gL.addColorStop(1,'rgba(210,255,255,0.95)')
+    ctx.strokeStyle=gL;ctx.lineWidth=3.2;ctx.beginPath();ctx.moveTo(xL-95,cy+offY);ctx.lineTo(xL,cy+offY);ctx.stroke()
+    ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(xL,cy+offY,4,0,6.283);ctx.fill()
+    // Right gold proton beam
+    const gR=ctx.createLinearGradient(xR+95,cy+offY,xR,cy+offY)
+    gR.addColorStop(0,'rgba(255,204,92,0)');gR.addColorStop(1,'rgba(255,244,205,0.95)')
+    ctx.strokeStyle=gR;ctx.lineWidth=3.2;ctx.beginPath();ctx.moveTo(xR+95,cy+offY);ctx.lineTo(xR,cy+offY);ctx.stroke()
+    ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(xR,cy+offY,4,0,6.283);ctx.fill()
+   }
+  }
+  if(!collided1&&t>=.65){collided1=true;burst()}
+  if(!collided2&&t>=1.45){collided2=true;burst()}
+  // Expanding collision shockwaves
+  for(let i=waves.length-1;i>=0;i--){
+   const wv=waves[i];wv.r+=7.5;wv.alpha-=.028
+   if(wv.alpha<=0){waves.splice(i,1);continue}
+   ctx.strokeStyle=`rgba(165,246,255,${wv.alpha*.7})`;ctx.lineWidth=2.4
+   ctx.beginPath();ctx.arc(cx,cy,wv.r,0,6.283);ctx.stroke()
+   const flash=ctx.createRadialGradient(cx,cy,0,cx,cy,wv.r*.65)
+   flash.addColorStop(0,`rgba(255,250,225,${wv.alpha*.55})`);flash.addColorStop(1,'rgba(120,240,255,0)')
+   ctx.fillStyle=flash;ctx.beginPath();ctx.arc(cx,cy,wv.r*.65,0,6.283);ctx.fill()
+  }
+  // Curved magnetic-field particle collision tracks (like a CERN detector event display)
+  for(let i=sparks.length-1;i>=0;i--){
+   const sp=sparks[i]
+   const cosC=Math.cos(sp.curve),sinC=Math.sin(sp.curve)
+   const nvx=sp.vx*cosC-sp.vy*sinC,nvy=sp.vx*sinC+sp.vy*cosC
+   sp.vx=nvx*.985;sp.vy=nvy*.985;sp.x+=sp.vx;sp.y+=sp.vy;sp.life-=sp.decay
+   sp.pts.push([sp.x,sp.y]);if(sp.pts.length>12)sp.pts.shift()
+   if(sp.life<=0){sparks.splice(i,1);continue}
+   ctx.strokeStyle=sp.c;ctx.globalAlpha=sp.life;ctx.lineWidth=sp.w
+   ctx.beginPath();sp.pts.forEach(([px,py],k)=>k?ctx.lineTo(px,py):ctx.moveTo(px,py));ctx.stroke()
+  }
+  ctx.globalAlpha=1
+  introRaf=requestAnimationFrame(frame)
+ }
+ introRaf=requestAnimationFrame(frame)
+}
+setTimeout(()=>{cancelAnimationFrame(introRaf);introEl?.remove()},2650)
+// Astrophysics + Frequent Particle Collisions + Shooting Stars + Active Walking Robots background for Explore page (#archive)
+const archEl=$('#archive'),archCanvas=$('#archive-bg')
+if(archEl&&archCanvas&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const ctx=archCanvas.getContext('2d')
+ const robotImgs=['unitree-go2-pro.png','microduck-replica.png','aloha-mini.png','pupper-v3.png','open-duck-mini.png'].map(n=>{const i=new Image();i.src='robots/images/'+n;return i})
+ let w=1000,h=700,dpr=1
+ function resizeArch(){
+  w=innerWidth;h=innerHeight;dpr=Math.min(1.5,devicePixelRatio||1)
+  archCanvas.width=w*dpr;archCanvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)
+ }
+ const starCols=['#ffffff','#a8dcff','#ffe5a8','#d8baff']
+ const stars=Array.from({length:170},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,a:.3+Math.random()*.65,tw:1.2+Math.random()*3.2,ph:Math.random()*6.28,c:starCols[Math.floor(Math.random()*starCols.length)]}))
+ const sparks=[],waves=[],meteors=[],walkers=[]
+ let nextHit=0.5,hitX=.62,hitY=.36,beamActive=false,beamStart=0
+ let nextMeteor=0.4,nextWalker=0.3,wasOpen=false
+ function spawnMeteor(){
+  const fromRight=Math.random()<.65
+  const sx=fromRight?w*(.35+Math.random()*.7):w*(Math.random()*.55)
+  const sy=h*(Math.random()*.42)
+  const spd=9+Math.random()*7
+  const ang=fromRight?(2.35+Math.random()*.35):(.42+Math.random()*.35)
+  meteors.push({x:sx,y:sy,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,life:1,len:85+Math.random()*85,c:Math.random()<.5?'#b8f4ff':'#ffe8b0'})
+ }
+ function spawnWalker(startInside=false){
+  if(walkers.length>=4)return
+  const dir=Math.random()<.5?1:-1
+  const img=robotImgs[Math.floor(Math.random()*robotImgs.length)]
+  const size=92+Math.random()*36
+  const startX=startInside?w*(.25+Math.random()*.55):(dir>0?-size:w+size)
+  walkers.push({img,dir,size,x:startX,y:h*(.16+Math.random()*.72),spd:.95+Math.random()*.65,ph:Math.random()*6.28})
+ }
+ function burst(bx,by){
+  waves.push({x:bx,y:by,r:8,alpha:.85})
+  const cols=['#78faff','#ffd269','#ff88d4','#9cb8ff','#ffffff']
+  for(let i=0;i<38;i++){
+   const ang=Math.random()*Math.PI*2,spd=2.1+Math.random()*6.2,curve=(Math.random()-.5)*.052
+   sparks.push({x:bx,y:by,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,curve,life:1,decay:.012+Math.random()*.015,c:cols[i%cols.length],w:1.2+Math.random()*1.5,pts:[[bx,by]]})
+  }
+ }
+ let t0=performance.now(),last=0
+ function loop(now){
+  requestAnimationFrame(loop)
+  if(!archEl.open||document.hidden){wasOpen=false;return}
+  if(now-last<28)return
+  last=now
+  if(archCanvas.width<10)resizeArch()
+  const t=(now-t0)/1000
+  if(!wasOpen){
+   wasOpen=true;resizeArch()
+   // Immediately populate the About Me section on open so it feels alive right away
+   nextHit=t+.35;nextMeteor=t+.25;nextWalker=t+2.2
+   if(walkers.length<2){spawnWalker(true);spawnWalker(false)}
+   spawnMeteor()
+  }
+  const isDark=html.dataset.theme!=='light'
+  ctx.clearRect(0,0,w,h)
+  // Soft astrophysics nebula clouds (focused around About Me & upper canvas)
+  const g1=ctx.createRadialGradient(w*.22,h*.22,0,w*.22,h*.22,w*.4)
+  g1.addColorStop(0,isDark?'rgba(45,140,240,0.16)':'rgba(45,110,200,0.07)');g1.addColorStop(1,'rgba(0,0,0,0)')
+  ctx.fillStyle=g1;ctx.fillRect(0,0,w,h)
+  const g2=ctx.createRadialGradient(w*.78,h*.55,0,w*.78,h*.55,w*.38)
+  g2.addColorStop(0,isDark?'rgba(145,85,235,0.14)':'rgba(120,80,190,0.06)');g2.addColorStop(1,'rgba(0,0,0,0)')
+  ctx.fillStyle=g2;ctx.fillRect(0,0,w,h)
+  // Twinkling stars
+  for(const s of stars){
+   ctx.globalAlpha=s.a*(.5+.5*Math.sin(t*s.tw+s.ph))
+   ctx.fillStyle=isDark?s.c:'#36557a'
+   ctx.beginPath();ctx.arc(s.x*w,s.y*h,s.r,0,6.283);ctx.fill()
+  }
+  ctx.globalAlpha=1
+  // Shooting stars streaking across the sky
+  if(t>=nextMeteor){spawnMeteor();nextMeteor=t+1.8+Math.random()*1.8}
+  for(let i=meteors.length-1;i>=0;i--){
+   const m=meteors[i];m.x+=m.vx;m.y+=m.vy;m.life-=.022
+   if(m.life<=0||m.x<-160||m.x>w+160||m.y>h+160){meteors.splice(i,1);continue}
+   const mag=Math.hypot(m.vx,m.vy)||1,tx=m.x-m.vx/mag*m.len,ty=m.y-m.vy/mag*m.len
+   const gm=ctx.createLinearGradient(tx,ty,m.x,m.y)
+   gm.addColorStop(0,'rgba(255,255,255,0)')
+   gm.addColorStop(1,isDark?m.c:'#2b6cb0')
+   ctx.globalAlpha=m.life*.96;ctx.strokeStyle=gm;ctx.lineWidth=2.8
+   ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(m.x,m.y);ctx.stroke()
+   ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(m.x,m.y,3.0,0,6.283);ctx.fill()
+  }
+  ctx.globalAlpha=1
+  // Frequent high-energy CERN particle collisions
+  if(t>=nextHit&&!beamActive){
+   beamActive=true;beamStart=t;hitX=.42+Math.random()*.42;hitY=.18+Math.random()*.52
+  }
+  if(beamActive){
+   const dt=t-beamStart,dur=.58
+   const bx=hitX*w,by=hitY*h
+   if(dt<dur){
+    const p=dt/dur,ep=p*p,span=w*.58
+    const xL=bx-span*(1-ep),xR=bx+span*(1-ep)
+    const gL=ctx.createLinearGradient(xL-95,by,xL,by)
+    gL.addColorStop(0,'rgba(110,245,255,0)');gL.addColorStop(1,isDark?'rgba(165,252,255,0.92)':'rgba(25,130,220,0.75)')
+    ctx.strokeStyle=gL;ctx.lineWidth=2.8;ctx.beginPath();ctx.moveTo(xL-95,by);ctx.lineTo(xL,by);ctx.stroke()
+    ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(xL,by,3.2,0,6.283);ctx.fill()
+    const gR=ctx.createLinearGradient(xR+95,by,xR,by)
+    gR.addColorStop(0,'rgba(255,210,115,0)');gR.addColorStop(1,isDark?'rgba(255,236,170,0.92)':'rgba(220,130,25,0.75)')
+    ctx.strokeStyle=gR;ctx.lineWidth=2.8;ctx.beginPath();ctx.moveTo(xR+95,by);ctx.lineTo(xR,by);ctx.stroke()
+    ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(xR,by,3.2,0,6.283);ctx.fill()
+   }else{
+    beamActive=false;burst(bx,by);nextHit=t+2.8+Math.random()*1.8
+   }
+  }
+  for(let i=waves.length-1;i>=0;i--){
+   const wv=waves[i];wv.r+=5.2;wv.alpha-=.022
+   if(wv.alpha<=0){waves.splice(i,1);continue}
+   ctx.strokeStyle=isDark?`rgba(130,244,255,${wv.alpha})`:`rgba(40,130,210,${wv.alpha})`
+   ctx.lineWidth=2;ctx.beginPath();ctx.arc(wv.x,wv.y,wv.r,0,6.283);ctx.stroke()
+   const fl=ctx.createRadialGradient(wv.x,wv.y,0,wv.x,wv.y,wv.r*.6)
+   fl.addColorStop(0,`rgba(255,248,220,${wv.alpha*.45})`);fl.addColorStop(1,'rgba(110,240,255,0)')
+   ctx.fillStyle=fl;ctx.beginPath();ctx.arc(wv.x,wv.y,wv.r*.6,0,6.283);ctx.fill()
+  }
+  for(let i=sparks.length-1;i>=0;i--){
+   const sp=sparks[i],c=Math.cos(sp.curve),s=Math.sin(sp.curve)
+   const vx=sp.vx*c-sp.vy*s,vy=sp.vx*s+sp.vy*c
+   sp.vx=vx*.986;sp.vy=vy*.986;sp.x+=sp.vx;sp.y+=sp.vy;sp.life-=sp.decay
+   sp.pts.push([sp.x,sp.y]);if(sp.pts.length>12)sp.pts.shift()
+   if(sp.life<=0){sparks.splice(i,1);continue}
+   ctx.strokeStyle=sp.c;ctx.globalAlpha=sp.life*.82;ctx.lineWidth=sp.w
+   ctx.beginPath();sp.pts.forEach(([px,py],k)=>k?ctx.lineTo(px,py):ctx.moveTo(px,py));ctx.stroke()
+  }
+  ctx.globalAlpha=1
+  // Active robots walking/rolling across the background
+  if(t>=nextWalker){spawnWalker(false);nextWalker=t+3.6+Math.random()*2.4}
+  for(let i=walkers.length-1;i>=0;i--){
+   const wk=walkers[i]
+   wk.x+=wk.dir*wk.spd*1.55
+   if((wk.dir>0&&wk.x>w+wk.size*1.2)||(wk.dir<0&&wk.x<-wk.size*1.4)){walkers.splice(i,1);continue}
+   if(!wk.img.complete||!wk.img.naturalWidth)continue
+   const bob=Math.abs(Math.sin(t*6.2+wk.ph))*6.5
+   const tilt=Math.sin(t*6.2+wk.ph)*.065
+   const aspect=wk.img.naturalWidth/wk.img.naturalHeight
+   const dw=wk.size,dh=dw/aspect
+   ctx.save()
+   ctx.globalAlpha=isDark?.62:.48
+   // Crisp cyan ground glow beneath each walking robot
+   const grd=ctx.createRadialGradient(wk.x,wk.y+dh*.42,2,wk.x,wk.y+dh*.42,dw*.52)
+   grd.addColorStop(0,'rgba(110,245,255,0.62)');grd.addColorStop(1,'rgba(110,245,255,0)')
+   ctx.fillStyle=grd;ctx.beginPath();ctx.ellipse(wk.x,wk.y+dh*.42,dw*.45,8,0,0,6.283);ctx.fill()
+   ctx.translate(wk.x,wk.y-bob)
+   if(wk.dir<0)ctx.scale(-1,1)
+   ctx.rotate(tilt)
+   ctx.drawImage(wk.img,-dw/2,-dh/2,dw,dh)
+   ctx.restore()
+  }
+ }
+ new ResizeObserver(resizeArch).observe(archEl)
+ requestAnimationFrame(loop)
+}
 const dict={
  'Research & Papers':'研究與論文',
  'Research':'研究','Map':'地圖','Tour':'導覽',

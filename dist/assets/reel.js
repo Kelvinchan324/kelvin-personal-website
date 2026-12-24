@@ -1,29 +1,53 @@
-const track=document.querySelector('.track')
-const group=document.createElement('div')
-function add(src,title,link){
- const a=document.createElement('a'), img=new Image(), label=document.createElement('span')
- a.href=link
- img.src=src
- img.alt=''
- img.loading='lazy'
- label.textContent=title
- a.append(img,label)
- group.append(a)
+const host=document.querySelector('.reel-rows')
+const items=[
+ ['assets/cern/accelerator-tunnel.png','#journey-cern'],
+ ['assets/cern/jungfraujoch.png','#journey-cern'],
+ ['assets/hko/weather-balloon.png','#journey-hko'],
+ ['assets/events/zero-carbon-park-ai-expo.jpg','https://airb.hk/'],
+ ['assets/events/hk-arts-centre-go2.jpg','https://airb.hk/'],
+ ['assets/events/party-dec-2026-go2.jpg','https://airb.hk/'],
+ ['assets/events/real-estate-inspection-go2.png','https://airb.hk/'],
+ ['assets/events/cas-robot-dog-demo-blurred.png','https://airb.hk/'],
+ ['assets/events/kns-lion-dance-go2.jpg','https://airb.hk/'],
+ ['assets/media/hku-exhibition.webp','#journey-hku'],
+ ['assets/media/hku-class-photo.png','#journey-hku'],
+ ['assets/media/ddc-satellites-enhanced.png','#journey-ddc'],
+ ['assets/awards/hku-deeptech100.webp','assets/awards/hku-deeptech100.webp'],
+ ['assets/awards/meituan-challenge.webp','assets/awards/meituan-challenge.webp'],
+ ['assets/awards/usel-asmpt-2025.webp','assets/awards/usel-asmpt-2025.webp'],
+ ['assets/awards/aerc-2025.webp','assets/awards/aerc-2025.webp'],
+ ['assets/awards/robocon-2022.webp','assets/awards/robocon-2022.webp'],
+ ['assets/awards/robocon-2021.webp','assets/awards/robocon-2021.webp']
+]
+const tracks=[]
+if(host){
+ for(let r=0;r<3;r++){
+  const track=document.createElement('div')
+  track.className='track reel-row r'+(r+1)
+  const group=document.createElement('div')
+  const slice=items.filter((_,idx)=>idx%3===r)
+  for(const [src] of slice){
+   const tile=document.createElement('div'),img=new Image()
+   tile.className='reel-tile'
+   img.src=src;img.alt='';img.loading='lazy'
+   tile.append(img)
+   group.append(tile)
+  }
+  const dup=group.cloneNode(true)
+  dup.setAttribute('aria-hidden','true')
+  dup.querySelectorAll('a').forEach(a=>a.tabIndex=-1)
+  track.append(group,dup)
+  host.append(track)
+  tracks.push(track)
+ }
 }
-add('assets/media/hku-exhibition.webp','HKU / EMSD exhibition','#journey-hku')
-for(const card of document.querySelectorAll('.award-photo-card')){
- add(card.querySelector('img').getAttribute('src'),card.querySelector('p').textContent+' · '+card.closest('.award-year-group').querySelector('h3').textContent,card.querySelector('a').href)
-}
-add('assets/media/ddc-satellites-enhanced.png','DDC Academy · Satellite science','#journey-ddc')
-const duplicate=group.cloneNode(true)
-duplicate.setAttribute('aria-hidden','true')
-duplicate.querySelectorAll('a').forEach(a=>a.tabIndex=-1)
-track.append(group,duplicate)
-const toggle=document.querySelector('.reel button')
+const toggle=document.querySelector('.reel .reel-actions button')
 function pause(value){
- track.classList.toggle('paused',value)
- toggle.textContent=value?'Play loop':'Pause loop'
- toggle.setAttribute('aria-pressed',String(value))
+ tracks.forEach(t=>t.classList.toggle('paused',value))
+ if(toggle){
+  toggle.textContent=value?'Play loop':'Pause loop'
+  toggle.setAttribute('aria-pressed',String(value))
+ }
 }
 pause(matchMedia('(prefers-reduced-motion: reduce)').matches)
-toggle.onclick=()=>pause(!track.classList.contains('paused'))
+if(toggle)toggle.onclick=()=>pause(!tracks[0]?.classList.contains('paused'))

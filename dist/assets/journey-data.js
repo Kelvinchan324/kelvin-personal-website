@@ -3,11 +3,11 @@ export const journeys = [
     "id": "robocps",
     "period": "ONGOING",
     "organisation": "The University of Hong Kong",
-    "role": "Research Assistant · RoboCPS Lab",
+    "role": "MPhil Student · RoboCPS Lab",
     "category": "RESEARCH",
     "intro": "Building robotic systems where mechanical design, sensing and computation meet.",
     "work": [
-      "Developing mechanical and system integrations for cyber-physical robotic platforms.",
+      "Conducting MPhil research in cyber-physical robotic platforms and mechanical system integration.",
       "Designing mounts and assemblies that bring LiDAR sensing and onboard computing onto mobile systems.",
       "Prototyping lifting and manipulation hardware for research robots, from CAD through physical integration."
     ],
@@ -21,39 +21,41 @@ export const journeys = [
         "type": "website",
         "title": "HKU RoboCPS Lab",
         "url": "https://cps.hku.hk/",
+        "logo": "assets/organizations/robocps.png",
+        "logoAlt": "HKU RoboCPS Lab",
         "caption": "Cyber-Physical Systems Lab at The University of Hong Kong."
       }
     ],
-    "logo": "assets/organizations/hku.webp"
+    "logo": "assets/organizations/robocps.png"
   },
   {
-    "id": "studio",
+    "id": "robohire",
     "period": "ONGOING",
-    "organisation": "A.T Matrix Studio",
-    "role": "Co-founder · Robotics, AI & R&D",
+    "organisation": "ROBO-HIRE",
+    "role": "Founder · Robot Rental & Live Deployment Platform",
     "category": "BUILD",
-    "intro": "A place to turn robotics research into prototypes, demonstrations and hands-on learning.",
+    "intro": "A platform I built to allow people to hire the robots I have been working on.",
     "work": [
-      "Developing ARGUS as a multi-robot telepresence and control system, connecting a shared operator experience with platform-specific robot adapters.",
-      "Bringing mechanical design, electronics and software together in robotics prototypes.",
-      "Translating complex engineering into demonstrations and accessible learning experiences."
+      "Built ROBO-HIRE (airb.hk) so schools, exhibitions, and event organizers in Hong Kong can hire the robots I have been working on.",
+      "Deployed Unitree Go2 Pro, Microduck Replica, Aloha Mini, and SO-101 robotic arms for live STEAM days, expos, and public demonstrations.",
+      "Created an interactive Web MuJoCo 6-robot simulator and custom quotation workflow for event planners."
     ],
     "focus": [
-      "System integration",
-      "Mechanical design",
-      "Engineering education"
+      "Robot deployment",
+      "Web MuJoCo simulation",
+      "STEAM & live events"
     ],
     "artifacts": [
       {
         "type": "website",
-        "title": "A.T Matrix Studio website",
-        "url": "https://www.atmatrix-studio.com",
-        "logo": "assets/organizations/atmatrix-black.jpg",
-        "logoAlt": "A.T Matrix Studio",
-        "caption": "The studio’s public website."
+        "title": "ROBO-HIRE (airb.hk)",
+        "url": "https://airb.hk/",
+        "logo": "assets/organizations/airb.svg",
+        "logoAlt": "ROBO-HIRE · AIRB",
+        "caption": "Book and simulate the robots I have been working on at airb.hk."
       }
     ],
-    "logo": "assets/organizations/atmatrix-black.jpg"
+    "logo": "assets/organizations/airb.svg"
   },
   {
     "id": "hku",
@@ -76,17 +78,17 @@ export const journeys = [
     "artifacts": [
       {
         "type": "website",
-        "title": "ENGG1101 Roboarm Contest",
-        "url": "https://activelearning.engg.hku.hk/engg1101/roboarm-contest",
-        "caption": "My contribution: competition rules design and creation of the game-rules introduction video.",
-        "logo": "assets/organizations/roboarm-contest.png",
-        "logoAlt": "Roboarm Contest 2026/27 — Domination of the Nine Squares"
+        "title": "ROBOARM Contest 2026/27 (Domination of the Nine Squares)",
+        "url": "roboarm-contest.html",
+        "caption": "Competition I designed and hosted for HKU ENGG1101 — archived here with the full overview, game-rules video, official rulebook PDF, and FAQ.",
+        "logo": "assets/roboarm-contest/contest-logo.png",
+        "logoAlt": "ROBOARM Contest 2026/27 — Domination of the Nine Squares"
       },
       {
         "type": "image",
         "title": "HKU / EMSD demonstration",
         "src": "assets/media/hku-exhibition.webp",
-        "caption": "Bimanual leader-arm robotics presented at an HKU exhibition at EMSD Headquarters, as documented in the studio’s project archive."
+        "caption": "Bimanual leader-arm robotics presented at an HKU exhibition at EMSD Headquarters."
       },
       {
         "type": "image",
@@ -312,6 +314,6 @@ export const journeys = [
         "caption": "AERC Manual Drone Racing 2025 — Honorary Mention."
       }
     ],
-    "logo": "assets/organizations/hkust.svg"
+    "logo": "assets/organizations/hkust-robotics.png"
   }
 ];
