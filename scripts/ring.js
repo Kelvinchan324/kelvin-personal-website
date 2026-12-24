@@ -144,8 +144,8 @@ function paint(){
  $('#bio-link').textContent=bi('About Me','關於我')
  const idPill=$('#identity-pill')
  if(idPill)idPill.innerHTML=zh()
-  ?'<span class="id-main"><b>機械人哲學碩士</b> · 港大 RoboCPS<i>✦</i>物理學士 · 副修天體物理</span><small class="id-sub">點擊進入個人檔案 — 瀏覽我的經歷、獎項、論文、機械人與生活 <em class="id-cta">Explore ↗</em></small>'
-  :'<span class="id-main"><b>MPhil in Robotics</b> · HKU RoboCPS<i>✦</i>BSc Physics · Minor in Astrophysics</span><small class="id-sub">Click to explore my full portfolio — Journey, Awards, Papers, Robots &amp; Life <em class="id-cta">Explore ↗</em></small>'
+  ?'<span class="id-main"><b>機械人哲學碩士</b> · 港大 RoboCPS<i>✦</i>物理學士 · 副修天體物理</span><small class="id-sub">點擊瀏覽我的經歷、獎項、論文、機械人與生活</small>'
+  :'<span class="id-main"><b>MPhil in Robotics</b> · HKU RoboCPS<i>✦</i>BSc Physics · Minor in Astrophysics</span><small class="id-sub">Click to view my full portfolio — Journey, Awards, Papers, Robots &amp; Life</small>'
  if(topSim)topSim.textContent=bi('Simulator','模擬器')
  if(backHome)backHome.textContent=bi('← Back to Home','← 返回主頁')
  if(guideMenu){
@@ -277,7 +277,8 @@ function paint(){
  })
  const trackPath=$('#track-path')
  const pathHead=mode==='projects'?bi('My Projects','我的作品'):mode==='awards'?bi('My Life & Awards','生活與獎項'):bi('My Journey','我的經歷')
- trackPath.innerHTML='<div class="path-head">'+pathHead+'</div><div class="path-list"></div>'
+ trackPath.innerHTML='<div class="path-head">'+pathHead+'</div><div class="path-list"></div><button class="path-explore" type="button">'+bi('Explore','深入了解')+' ↗</button>'
+ trackPath.querySelector('.path-explore').onclick=openDetail
  const pathList=trackPath.querySelector('.path-list')
  pathList.style.setProperty('--percent',((i+.5)/count*100)+'%')
  let lastGroup=null
