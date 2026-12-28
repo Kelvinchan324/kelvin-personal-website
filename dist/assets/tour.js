@@ -340,6 +340,8 @@ if(mAvatar){
  })
 }
 Object.assign(dict,{
+ 'Kelvin Chan Chi Kit':'陳智傑 Kelvin Chan',
+ 'KELVIN CHAN CHI KIT':'陳智傑 KELVIN CHAN',
  'Explore Full Portfolio →':'瀏覽完整個人檔案 →',
  'MPhil in Robotics · HKU RoboCPS':'機械人哲學碩士 · 港大 RoboCPS',
  'BSc Physics · Minor in Astrophysics':'物理學士 · 副修天體物理',
