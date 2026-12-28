@@ -290,7 +290,7 @@ function translate(root){
  }
 }
 lang.value=localStorage.getItem('language')||'en'
-lang.onchange=()=>{html.lang=lang.value==='zh'?'zh-Hant':'en';localStorage.setItem('language',lang.value);translate(document.body)}
+lang.onchange=()=>{html.lang=lang.value==='zh'?'zh-Hant':'en';document.title=lang.value==='zh'?'陳智傑 — 研究 × 機械人 × 工程':'Kelvin Chan Chi Kit — Research × Robotics × Engineering';localStorage.setItem('language',lang.value);translate(document.body)}
 lang.onchange()
 new MutationObserver(records=>{for(const r of records)if(r.type==='childList')translate(r.target)}).observe(document.body,{childList:true,subtree:true})
 
@@ -340,8 +340,10 @@ if(mAvatar){
  })
 }
 Object.assign(dict,{
- 'Kelvin Chan Chi Kit':'陳智傑 Kelvin Chan',
- 'KELVIN CHAN CHI KIT':'陳智傑 KELVIN CHAN',
+ 'Kelvin Chan Chi Kit':'陳智傑',
+ 'KELVIN CHAN CHI KIT':'陳智傑',
+ 'Kelvin Chan':'陳智傑',
+ 'KELVIN CHAN':'陳智傑',
  'Explore Full Portfolio →':'瀏覽完整個人檔案 →',
  'MPhil in Robotics · HKU RoboCPS':'機械人哲學碩士 · 港大 RoboCPS',
  'BSc Physics · Minor in Astrophysics':'物理學士 · 副修天體物理',
