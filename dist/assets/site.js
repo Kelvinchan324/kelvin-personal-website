@@ -87,7 +87,7 @@ function renderArtifact(workspace, index) {
   if(artifact.type==='image') {
     const image=create('img','artifact-image');image.src=artifact.src;image.alt=artifact.caption;image.loading='lazy';panel.append(image);
   } else if(artifact.type==='video') {
-    const video=create('video');video.controls=true;video.playsInline=true;video.preload='metadata';video.poster=artifact.poster;video.src=artifact.src;
+    const video=create('video');video.controls=true;video.playsInline=true;video.preload='none';video.poster=artifact.poster;video.src=artifact.src;
     video.append(downloadLink('Download video',artifact.src));panel.append(video);
   } else if(artifact.type==='model') {
     showModel(panel,artifact);

@@ -138,9 +138,9 @@ function launch(id){
 }
 const ready=()=>{}
 root.render([
- ...robots.map(([id,name,image])=><button className="enter-model" key={id} onClick={()=>launch(id)} aria-label={'Simulate '+name}><HeroRobot id={id} onReady={ready} src={'robots/images/'+image+'.png'} alt={name}/><strong>{name} ↗</strong></button>),
- <button className="enter-model" key="engg1101arm" onClick={()=>launch('engg1101arm')} aria-label="Simulate ENGG1101 Robot Arm"><RealCadHero id="engg1101arm" name="ENGG1101 Robot Arm" fallback="assets/cad/engg1101-robot-arm.png"/><strong>ENGG1101 Robot Arm ↗</strong></button>,
- <button className="enter-model" key="yolotracker" onClick={()=>launch('yolotracker')} aria-label="Simulate YOLO Tracker"><RealCadHero id="yolotracker" name="YOLO Tracker" fallback="assets/yolo-tracker.jpg"/><strong>YOLO Tracker ↗</strong></button>
+ ...robots.map(([id,name,image])=><button className="enter-model" key={id} onClick={()=>launch(id)} aria-label={'Simulate '+name}><HeroRobot id={id} onReady={ready} src={'robots/images/'+image+'.webp'} alt={name}/><strong>{name} ↗</strong></button>),
+ <button className="enter-model" key="engg1101arm" onClick={()=>launch('engg1101arm')} aria-label="Simulate ENGG1101 Robot Arm"><RealCadHero id="engg1101arm" name="ENGG1101 Robot Arm" fallback="assets/cad/engg1101-robot-arm.webp"/><strong>ENGG1101 Robot Arm ↗</strong></button>,
+ <button className="enter-model" key="yolotracker" onClick={()=>launch('yolotracker')} aria-label="Simulate YOLO Tracker"><RealCadHero id="yolotracker" name="YOLO Tracker" fallback="assets/yolo-tracker.webp"/><strong>YOLO Tracker ↗</strong></button>
 ])
 const simBtn=$('#simulate')
 if(simBtn)simBtn.onclick=()=>launch(robots[0][0])

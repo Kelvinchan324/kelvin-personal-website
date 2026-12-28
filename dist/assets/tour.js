@@ -98,7 +98,10 @@ setTimeout(()=>{cancelAnimationFrame(introRaf);introEl?.remove()},2650)
 const archEl=$('#archive'),archCanvas=$('#archive-bg')
 if(archEl&&archCanvas&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const ctx=archCanvas.getContext('2d')
- const robotImgs=['unitree-go2-pro.png','microduck-replica.png','aloha-mini.png','pupper-v3.png','open-duck-mini.png'].map(n=>{const i=new Image();i.src='robots/images/'+n;return i})
+ const robotNames=['unitree-go2-pro.webp','microduck-replica.webp','aloha-mini.webp','pupper-v3.webp','open-duck-mini.webp']
+ const robotImgs=robotNames.map(()=>new Image())
+ let robotImgsLoaded=false
+ function loadRobotImgs(){if(robotImgsLoaded)return;robotImgsLoaded=true;robotNames.forEach((n,idx)=>{robotImgs[idx].src='robots/images/'+n})}
  let w=1000,h=700,dpr=1
  function resizeArch(){
   w=innerWidth;h=innerHeight;dpr=Math.min(1.5,devicePixelRatio||1)
@@ -142,7 +145,7 @@ if(archEl&&archCanvas&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   if(archCanvas.width<10)resizeArch()
   const t=(now-t0)/1000
   if(!wasOpen){
-   wasOpen=true;resizeArch()
+   wasOpen=true;resizeArch();loadRobotImgs()
    // Immediately populate the About Me section on open so it feels alive right away
    nextHit=t+.35;nextMeteor=t+.25;nextWalker=t+2.2
    if(walkers.length<2){spawnWalker(true);spawnWalker(false)}
@@ -290,4 +293,65 @@ lang.value=localStorage.getItem('language')||'en'
 lang.onchange=()=>{html.lang=lang.value==='zh'?'zh-Hant':'en';localStorage.setItem('language',lang.value);translate(document.body)}
 lang.onchange()
 new MutationObserver(records=>{for(const r of records)if(r.type==='childList')translate(r.target)}).observe(document.body,{childList:true,subtree:true})
+
+// Mobile navigation drawer & mobile hub controls
+const mMenuBtn=$('#mobile-menu-btn'),mDrawer=$('#mobile-drawer'),mAvatar=$('#mhub-avatar'),mHub=$('#mobile-hub')
+function handleMobileNav(e){
+ const act=e.target.closest('[data-mhub-action]')
+ if(act){
+  e.stopPropagation()
+  setDrawer(false)
+  const type=act.dataset.mhubAction
+  if(type==='portfolio')window.__openPanel?.('about')
+  else if(type==='sim')window.dispatchEvent(new CustomEvent('simulate-robot',{detail:'go2'}))
+  else if(type==='home'){$('#archive')?.close();$('#map-mode')?.click()}
+  return
+ }
+ const modeBtn=e.target.closest('[data-mhub-mode]')
+ if(modeBtn){
+  e.stopPropagation()
+  setDrawer(false)
+  window.__enterMode?.(modeBtn.dataset.mhubMode,0)
+ }
+}
+if(mHub){
+ for(const ev of ['pointerdown','pointerup','touchstart'])mHub.addEventListener(ev,e=>e.stopPropagation())
+ mHub.addEventListener('click',e=>{handleMobileNav(e);e.stopPropagation()})
+}
+if(mDrawer)mDrawer.addEventListener('click',handleMobileNav)
+function setDrawer(open){
+ if(!mMenuBtn||!mDrawer)return
+ mDrawer.hidden=!open
+ mMenuBtn.setAttribute('aria-expanded',String(open))
+ mMenuBtn.textContent=open?'×':'☰'
+}
+if(mMenuBtn&&mDrawer){
+ mMenuBtn.addEventListener('click',e=>{e.stopPropagation();setDrawer(mDrawer.hidden)})
+ document.addEventListener('click',e=>{if(!mDrawer.hidden&&!mDrawer.contains(e.target)&&e.target!==mMenuBtn)setDrawer(false)})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')setDrawer(false)})
+}
+let mAvatarIdx=0
+if(mAvatar){
+ mAvatar.addEventListener('click',e=>{
+  e.stopPropagation()
+  mAvatarIdx=1-mAvatarIdx
+  const img=mAvatar.querySelector('img')
+  if(img)img.src=mAvatarIdx?'assets/kelvin-graduation.webp':'assets/kelvin.webp'
+ })
+}
+Object.assign(dict,{
+ 'Explore Full Portfolio →':'瀏覽完整個人檔案 →',
+ 'MPhil in Robotics · HKU RoboCPS':'機械人哲學碩士 · 港大 RoboCPS',
+ 'BSc Physics · Minor in Astrophysics':'物理學士 · 副修天體物理',
+ 'My Projects':'我的作品',
+ 'My Journey':'我的經歷',
+ 'Life & Awards':'生活與獎項',
+ 'Robot Simulator':'機械人模擬器',
+ '3D Robot Simulator':'3D 機械人模擬器',
+ 'ARGUS, YOLO Tracker & 6 Robots':'ARGUS、YOLO 追蹤雲台及 6 款機械人',
+ 'HKU, CERN, HKO & HKUST':'港大、CERN、天文台及科大',
+ 'Events, Teaching & Robocon':'活動、教學與機械人大賽',
+ 'Control Go2, Duck & Arms live':'即時操控 Go2、機械鴨與機械臂'
+})
+lang.onchange()
 

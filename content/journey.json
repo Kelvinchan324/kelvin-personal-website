@@ -21,12 +21,12 @@
         "type": "website",
         "title": "HKU RoboCPS Lab",
         "url": "https://cps.hku.hk/",
-        "logo": "assets/organizations/robocps.png",
+        "logo": "assets/organizations/robocps.webp",
         "logoAlt": "HKU RoboCPS Lab",
         "caption": "Cyber-Physical Systems Lab at The University of Hong Kong."
       }
     ],
-    "logo": "assets/organizations/robocps.png"
+    "logo": "assets/organizations/robocps.webp"
   },
   {
     "id": "robohire",
@@ -81,7 +81,7 @@
         "title": "ROBOARM Contest 2026/27 (Domination of the Nine Squares)",
         "url": "roboarm-contest.html",
         "caption": "Competition I designed and hosted for HKU ENGG1101 — archived here with the full overview, game-rules video, official rulebook PDF, and FAQ.",
-        "logo": "assets/roboarm-contest/contest-logo.png",
+        "logo": "assets/roboarm-contest/contest-logo.webp",
         "logoAlt": "ROBOARM Contest 2026/27 — Domination of the Nine Squares"
       },
       {
@@ -93,7 +93,7 @@
       {
         "type": "image",
         "title": "Class photo",
-        "src": "assets/media/hku-class-photo.png",
+        "src": "assets/media/hku-class-photo.webp",
         "caption": "A group photo from my teaching work at HKU."
       }
     ],
@@ -121,11 +121,11 @@
         "type": "video",
         "title": "Prototype demonstration",
         "src": "assets/media/cityu-prototype-demo.mp4",
-        "poster": "assets/media/cityu-prototype.png",
+        "poster": "assets/media/cityu-prototype.webp",
         "caption": "A prototype demonstration from my research assistant work at City University of Hong Kong."
       }
     ],
-    "logo": "assets/organizations/cityu.png"
+    "logo": "assets/organizations/cityu.webp"
   },
   {
     "id": "ddc",
@@ -148,23 +148,23 @@
       {
         "type": "image",
         "title": "Circuit lesson",
-        "src": "assets/media/ddc-circuits-enhanced.png",
+        "src": "assets/media/ddc-circuits-enhanced.webp",
         "caption": "Teaching electrical circuits at DDC Academy."
       },
       {
         "type": "image",
         "title": "Laboratory visit",
-        "src": "assets/media/ddc-laboratory-enhanced.png",
+        "src": "assets/media/ddc-laboratory-enhanced.webp",
         "caption": "Exploring laboratory equipment during the DDC Academy programme."
       },
       {
         "type": "image",
         "title": "Satellite lesson",
-        "src": "assets/media/ddc-satellites-enhanced.png",
+        "src": "assets/media/ddc-satellites-enhanced.webp",
         "caption": "Introducing communication satellites in a DDC Academy class."
       }
     ],
-    "logo": "assets/organizations/ddc.png"
+    "logo": "assets/organizations/ddc.webp"
   },
   {
     "id": "cern",
@@ -187,17 +187,17 @@
       {
         "type": "image",
         "title": "Accelerator tunnel",
-        "src": "assets/cern/accelerator-tunnel.png",
+        "src": "assets/cern/accelerator-tunnel.webp",
         "caption": "Inside CERN's underground accelerator infrastructure during the 2024 summer research programme."
       },
       {
         "type": "image",
         "title": "Swiss research journey",
-        "src": "assets/cern/jungfraujoch.png",
+        "src": "assets/cern/jungfraujoch.webp",
         "caption": "At Jungfraujoch during the summer research experience in Switzerland."
       }
     ],
-    "logo": "assets/organizations/cern.jpg"
+    "logo": "assets/organizations/cern.webp"
   },
   {
     "id": "physics",
@@ -220,13 +220,13 @@
       {
         "type": "image",
         "title": "Experimental apparatus",
-        "src": "assets/physics/experimental-apparatus.png",
+        "src": "assets/physics/experimental-apparatus.webp",
         "caption": "The assembled laboratory apparatus used during undergraduate research in experimental physics."
       },
       {
         "type": "image",
         "title": "CAD design",
-        "src": "assets/physics/apparatus-cad.png",
+        "src": "assets/physics/apparatus-cad.webp",
         "caption": "CAD development of the experimental apparatus before physical integration and testing."
       }
     ],
@@ -253,23 +253,23 @@
       {
         "type": "image",
         "title": "Radiation monitoring",
-        "src": "assets/hko/radiation-monitor-night.png",
+        "src": "assets/hko/radiation-monitor-night.webp",
         "caption": "Taking an environmental radiation reading during nighttime field monitoring."
       },
       {
         "type": "image",
         "title": "Mobile observatory",
-        "src": "assets/hko/mobile-observatory-vehicle.png",
+        "src": "assets/hko/mobile-observatory-vehicle.webp",
         "caption": "Field instrumentation work with a Hong Kong Observatory mobile monitoring vehicle."
       },
       {
         "type": "image",
         "title": "Weather balloon",
-        "src": "assets/hko/weather-balloon.png",
+        "src": "assets/hko/weather-balloon.webp",
         "caption": "Supporting upper-air observation work with a meteorological balloon."
       }
     ],
-    "logo": "assets/organizations/hko.png"
+    "logo": "assets/organizations/hko.webp"
   },
   {
     "id": "robocon",
@@ -314,6 +314,6 @@
         "caption": "AERC Manual Drone Racing 2025 — Honorary Mention."
       }
     ],
-    "logo": "assets/organizations/hkust-robotics.png"
+    "logo": "assets/organizations/hkust-robotics.webp"
   }
 ]
