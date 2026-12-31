@@ -62,6 +62,7 @@ const eventStops=[
  ['HKU ENGG1101','HKU ENGG1101','2025 · Active Learning Teaching','Students learn about robot arms, 3D modeling & printing, Raspberry Pi, sensors, YOLO, AI & IoT to solve different engineering challenges in real life. I also hosted a Robot Arm competition and designed a robot arm and a YOLO tracker for the course.','journey-hku','港大 ENGG1101','2025 · 主動學習課堂','學生學習機械臂、3D 建模與打印、樹莓派、感測器、YOLO、AI 與物聯網來解決現實工程挑戰。我亦為課程舉辦機械臂比賽，並設計了機械臂與 YOLO 追蹤雲台。','media/hku-class-photo.webp','Teaching','教學與展示','journey-hku','roboarm-contest.html'],
  ['DDC Academy','DDC Satellite Science','2025 · CanSat & CubeSat','Guiding students through satellite mission planning, sensor integration, and prototype testing. At last they were able to help in building real satellites that were launched into orbit.','journey-ddc','DDC 衛星科學課程','2025 · 衛星任務教學','帶領學生完成衛星任務設計、感測器整合與原型測試，最終他們更參與製作並發射真實衛星進入軌道。','media/ddc-satellites-enhanced.webp','Teaching','教學與展示','journey-ddc'],
  ['ARGUS','ARGUS','2026 · Teleoperation Teaching & Demo','Mentoring and demonstrating the ARGUS dual-cockpit teleoperation system with my students at HKU Engineering. Thanks a lot to Dev, Elane, Joyce and Lucy for all the help!','work','ARGUS','2026 · 遙控機械人教學與示範','與我的港大工程學院學生一起指導及展示 ARGUS 雙駕駛艙遙控機械人系統。非常感謝 Dev、Elane、Joyce 和 Lucy 的幫忙！','argus-team.webp','Teaching','教學與展示','journey-hku','https://kelvinchan324.github.io/ARGUS-collaboration/'],
+ ['Hackathon Judge','HKU Robotics Hackathon 2026','2026 · Judging Panel','Served on the Judging Panel for the Global Engineering Alliance / HKU Robotics Hackathon 2026 alongside HKU Faculty of Engineering professors and lecturers.','journey-hku','港大機械人黑客松 2026 評審','2026 · 評審團','擔任 Global Engineering Alliance / 港大 Robotics Hackathon 2026 評審團成員，與港大工程學院教授及講師共同評審參賽隊伍。','events/hku-robotics-hackathon-2026.jpg','Teaching','教學與展示','journey-hku','https://talented.hku.hk/robotics-hackathon-2026/'],
  // Awards & Competitions (placed after Journey / Life & Teaching)
  ['DeepTech 100','HKU DEEPTECH100','2026 · ARGUS Project','Presenting the ARGUS multi-robot telepresence cockpit at HKU DEEPTECH100.','awards','HKU DEEPTECH100','2026 · ARGUS 項目','於 HKU DEEPTECH100 展示 ARGUS 多機械人遙控系統。','awards/hku-deeptech100.webp','Awards','獎項與比賽','journey-robocps'],
  ['Meituan Challenge','Meituan Challenge','2025 · Creativity Champion','Creativity Category Champion at the Meituan Low-Altitude Economy Intelligent Flight Management Challenge.','awards','美團低空經濟挑戰賽','2025 · 創意組冠軍','憑空地協同機械人奪得美團低空經濟挑戰賽創意組冠軍。','awards/meituan-challenge.webp','Awards','獎項與比賽','journey-robocon'],
@@ -75,7 +76,7 @@ const tau=Math.PI*2,N=stops.length,step=tau/N,R=48,R_atom=25.5,Y_atom=2.2,R_spac
 const modeMeta={
  projects:{list:projectStops,level:1,r:R_atom,y:Y_atom,offset:0,enter:['↙ Enter Atom','↙ 進入原子模型']},
  journey:{list:stops,level:2,r:R,y:0,offset:0,enter:['↙ Enter Accelerator','↙ 進入加速器']},
- awards:{list:eventStops,level:3,r:R_space,y:Y_space,offset:Math.PI/19,enter:['↙ Enter Space','↙ 進入太空系統']}
+ awards:{list:eventStops,level:3,r:R_space,y:Y_space,offset:Math.PI/eventStops.length,enter:['↙ Enter Space','↙ 進入太空系統']}
 }
 const levelToMode=[null,'projects','journey','awards']
 let mode='journey'
@@ -116,14 +117,14 @@ function place(el,i,n,offset=0){
 const spaceTrack=document.createElement('div')
 spaceTrack.className='space-orbits'
 spaceTrack.setAttribute('aria-hidden','true')
-spaceTrack.innerHTML='<svg class="space-arcs" viewBox="0 0 200 200"><circle class="arc-seg arc-life" cx="100" cy="100" r="99" pathLength="360" stroke-dasharray="183.5 176.5" stroke-dashoffset="-3" transform="rotate(-90 100 100)"/><circle class="arc-seg arc-teaching" cx="100" cy="100" r="99" pathLength="360" stroke-dasharray="50.8 309.2" stroke-dashoffset="-192.5" transform="rotate(-90 100 100)"/><circle class="arc-seg arc-awards" cx="100" cy="100" r="99" pathLength="360" stroke-dasharray="107.7 252.3" stroke-dashoffset="-249.3" transform="rotate(-90 100 100)"/></svg><i class="orbit-ring r1"></i><i class="orbit-ring r2"></i><i class="orbit-comet c1"></i><i class="orbit-comet c2"></i>'
+spaceTrack.innerHTML='<svg class="space-arcs" viewBox="0 0 200 200"><circle class="arc-seg arc-life" cx="100" cy="100" r="99" pathLength="360" stroke-dasharray="174 186" stroke-dashoffset="-3" transform="rotate(-90 100 100)"/><circle class="arc-seg arc-teaching" cx="100" cy="100" r="99" pathLength="360" stroke-dasharray="66 294" stroke-dashoffset="-183" transform="rotate(-90 100 100)"/><circle class="arc-seg arc-awards" cx="100" cy="100" r="99" pathLength="360" stroke-dasharray="102 258" stroke-dashoffset="-255" transform="rotate(-90 100 100)"/></svg><i class="orbit-ring r1"></i><i class="orbit-ring r2"></i><i class="orbit-comet c1"></i><i class="orbit-comet c2"></i>'
 $('#milestones').append(spaceTrack)
 const secKey=s=>s[9]==='My Life & Events'?'life':s[9]==='Teaching'?'teaching':'awards'
 eventStops.forEach((s,i)=>{
  const b=document.createElement('button'),img=new Image(),label=document.createElement('span')
  b.dataset.sec=secKey(s)
  img.src='assets/'+s[8];img.alt='';label.textContent=s[0];b.append(img,label)
- place(b,i,eventStops.length,Math.PI/19)
+ place(b,i,eventStops.length,Math.PI/eventStops.length)
  b.onclick=()=>enterMode('awards',i)
  $('#milestones').append(b)
 })
@@ -176,7 +177,7 @@ function paint(){
   const ext=document.createElement('a')
   ext.href=s[12]
   if(/^https?:/.test(s[12])){ext.target='_blank';ext.rel='noopener noreferrer'}
-  ext.textContent=s[12].includes('airb.hk')?'ROBO-HIRE ↗':s[12].includes('roboarm-contest')?'RoboArm Contest ↗':'ARGUS Page ↗'
+  ext.textContent=s[12].includes('airb.hk')?'ROBO-HIRE ↗':s[12].includes('roboarm-contest')?'RoboArm Contest ↗':s[12].includes('talented.hku.hk')?'Hackathon Page ↗':'ARGUS Page ↗'
   chapter.querySelector('.chapter-actions').append(ext)
  }
  if(mode==='awards'&&s[11]){
@@ -237,7 +238,7 @@ function paint(){
     const ext2=document.createElement('a')
     ext2.href=s2[12]
     if(/^https?:/.test(s2[12])){ext2.target='_blank';ext2.rel='noopener noreferrer'}
-    ext2.textContent=s2[12].includes('airb.hk')?'ROBO-HIRE ↗':s2[12].includes('roboarm-contest')?'RoboArm Contest ↗':'ARGUS Page ↗'
+    ext2.textContent=s2[12].includes('airb.hk')?'ROBO-HIRE ↗':s2[12].includes('roboarm-contest')?'RoboArm Contest ↗':s2[12].includes('talented.hku.hk')?'Hackathon Page ↗':'ARGUS Page ↗'
     act2.append(ext2)
    }
    if(s2[11]){
@@ -314,11 +315,11 @@ const trackCaption=$('#track-caption')
 const trackCopy={
  projects:{tag:['11 PROJECTS','11 作品'],title:['My Projects','我的作品'],desc:['Robots, CAD designs, papers, and interactive 3D simulators.','我製作的機械人、CAD 設計、研究論文及互動 3D 模擬器。']},
  journey:{tag:['09 STOPS','09 站點'],title:['My Journey','我的經歷'],desc:['Labs, universities, and teams I have worked with.','我曾參與和工作的研究室、大學及團隊。']},
- awards:{tag:['19 PHOTOS · 3 SECTIONS','19 照片 · 三個分區'],title:['My Life & Awards','生活與獎項'],desc:['My research trips, live robot shows, teaching, and awards.','我的科研足跡、機械人現場演出、教學經歷與比賽獎項。']}
+ awards:{tag:['20 PHOTOS · 3 SECTIONS','20 照片 · 三個分區'],title:['My Life & Awards','生活與獎項'],desc:['My research trips, live robot shows, teaching, and awards.','我的科研足跡、機械人現場演出、教學經歷與比賽獎項。']}
 }
 const secCopy={
  life:{tag:['MY LIFE & EVENTS · 10 PHOTOS','生活與活動 · 10 照片'],title:['My Life & Events','生活與活動'],desc:['Research trips at CERN & HKO, plus live Hong Kong robot shows.','CERN 與天文台科研足跡，以及香港機械人現場演出。']},
- teaching:{tag:['TEACHING · 03 PHOTOS','教學與展示 · 03 照片'],title:['Teaching','教學與展示'],desc:['Teaching engineering, robotics, and satellite courses to students.','指導學生學習工程、機械人與衛星設計課程。']},
+ teaching:{tag:['TEACHING · 04 PHOTOS','教學與展示 · 04 照片'],title:['Teaching','教學與展示'],desc:['Teaching engineering, robotics, satellite courses, and judging robotics hackathons.','指導學生學習工程、機械人與衛星設計課程，並擔任機械人黑客松評審。']},
  awards:{tag:['AWARDS · 06 PHOTOS','獎項與比賽 · 06 照片'],title:['Awards','獎項與比賽'],desc:['Robotics competition wins and technology awards.','機械人比賽佳績與科技獎項。']}
 }
 let hoverTrack=null,hoverSec=null
@@ -340,7 +341,7 @@ function setHoverTrack(next,sec=null){
  }
 }
 function angleToSec(deg){
- return deg<189.5?'life':deg<246.3?'teaching':'awards'
+ return deg<180?'life':deg<252?'teaching':'awards'
 }
 function detectTrack(e){
  if(!map||level===0||archive.open||$('#lab').open){setHoverTrack(null);return}
@@ -1202,7 +1203,7 @@ function build(){
  const spaceStations=new T.Group();scene.add(spaceStations)
  const spacePlanets=[]
  eventStops.forEach((s,i)=>{
-  const a=tau*i/eventStops.length+Math.PI/19
+  const a=tau*i/eventStops.length+Math.PI/eventStops.length
   const stGroup=new T.Group()
   stGroup.position.copy(polar(a,R_space,Y_space))
   stGroup.rotation.y=a

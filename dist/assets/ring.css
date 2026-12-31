@@ -177,6 +177,7 @@ body .header{position:fixed;left:0;right:0}
 #ring #chapter .memory .org-corner{position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:50%;background:#fffffffa;border:2px solid #96e4ff;padding:6px;box-shadow:0 4px 12px #000b1e99;display:grid;place-items:center}
 #ring #chapter .memory .org-corner img{width:100%;height:100%;object-fit:contain}
 #ring #chapter .memory.is-photo img{object-fit:cover}
+#ring #chapter .memory.is-photo img[src*="hku-robotics-hackathon-2026"],#ring #chapter-pair .memory.is-photo img[src*="hku-robotics-hackathon-2026"]{object-fit:contain;background:#ffffff}
 #ring[data-mode="projects"] #chapter .memory.is-photo{padding:8px;background:#071322}
 #ring[data-mode="projects"] #chapter .memory.is-photo img{object-fit:contain}
 #ring #chapter .memory.is-robot{padding:12px;background:radial-gradient(circle at 50% 45%,#184469,#07162a);border:1.5px solid #78faff88}

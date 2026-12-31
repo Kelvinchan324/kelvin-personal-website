@@ -66,6 +66,7 @@ export const journeys = [
     "intro": "Helping first-year engineering students move from an idea to a working system.",
     "work": [
       "Designed the ENGG1101 Roboarm Contest competition rules and created the game-rules introduction video.",
+      "Served on the Judging Panel for the Global Engineering Alliance / HKU Robotics Hackathon 2026 alongside HKU Engineering faculty.",
       "Designing learning experiences in Raspberry Pi, AI, computer vision and machine learning.",
       "Mentoring robotics and embedded-system teams through integration, testing and iteration.",
       "Connecting classroom learning to hands-on robotics demonstrations, including bimanual control."
@@ -95,6 +96,12 @@ export const journeys = [
         "title": "Class photo",
         "src": "assets/media/hku-class-photo.webp",
         "caption": "A group photo from my teaching work at HKU."
+      },
+      {
+        "type": "image",
+        "title": "Robotics Hackathon 2026 Judge",
+        "src": "assets/events/hku-robotics-hackathon-2026.jpg",
+        "caption": "Judging Panel for the Global Engineering Alliance / HKU Robotics Hackathon 2026 (talented.hku.hk/robotics-hackathon-2026)."
       }
     ],
     "logo": "assets/organizations/hku.webp"

@@ -12,6 +12,7 @@ const items=[
  ['assets/media/hku-exhibition.webp','#journey-hku'],
  ['assets/media/hku-class-photo.webp','#journey-hku'],
  ['assets/media/ddc-satellites-enhanced.webp','#journey-ddc'],
+ ['assets/events/hku-robotics-hackathon-2026.jpg','https://talented.hku.hk/robotics-hackathon-2026/'],
  ['assets/awards/hku-deeptech100.webp','assets/awards/hku-deeptech100.webp'],
  ['assets/awards/meituan-challenge.webp','assets/awards/meituan-challenge.webp'],
  ['assets/awards/usel-asmpt-2025.webp','assets/awards/usel-asmpt-2025.webp'],
