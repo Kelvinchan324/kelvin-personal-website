@@ -67,7 +67,7 @@ My inner ring orbits **8 interactive robots** (cursor-tracking 3D models + live 
 
 </details>
 
-<details>
+<details open>
 <summary><strong>Ring 2 · My Journey Along the Particle Accelerator (9 Stops)</strong></summary>
 
 <br/>
@@ -82,7 +82,7 @@ A flying particle traces **9 career & research milestones** inside the accelerat
 
 </details>
 
-<details>
+<details open>
 <summary><strong>Ring 3 · My Life, Teaching &amp; Awards (Outer Cosmic Ring · 20 Nodes)</strong></summary>
 
 <br/>
@@ -99,7 +99,7 @@ A flying particle traces **9 career & research milestones** inside the accelerat
 
 </details>
 
-<details>
+<details open>
 <summary><strong>Full Portfolio Mode (<code>Explore</code> View)</strong></summary>
 
 <br/>
