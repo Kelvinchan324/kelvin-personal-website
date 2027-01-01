@@ -11,7 +11,7 @@
 @keyframes spin{to{transform:rotate(1turn)}}
 @keyframes follow{to{background-position-y:calc(3200% / 31)}}
 @keyframes follow16{to{background-position-y:calc(1600% / 15)}}
-.header select{font:500 13px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:40px;padding:9px 6px}
+.header select{height:34px;font:600 12.5px/1.2 var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:40px;padding:0 10px;box-sizing:border-box}
 .header nav{gap:4px}
 .header nav a{border-radius:40px;padding:8px 12px;white-space:nowrap}
 .header nav a:after{display:none}
