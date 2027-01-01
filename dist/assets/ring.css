@@ -415,7 +415,8 @@ body .header{padding:6px 8px}
 #ring #identity-pill{display:none;position:absolute;bottom:20px;right:20px;left:auto;top:auto;transform:none;padding:12px 18px;border-radius:18px;background:linear-gradient(180deg,#081936eb,#051026f2);border:1.5px solid #8ff6ff77;backdrop-filter:blur(14px);color:#f0f8ff;font:700 13px/1.35 var(--body);letter-spacing:.015em;white-space:normal;max-width:min(330px,calc(100vw - 40px));pointer-events:auto;cursor:pointer;z-index:6;box-shadow:0 0 24px #42e0ff26,0 10px 28px #000717b8;text-align:left;flex-direction:column;align-items:flex-start;gap:6px;transition:border-color .22s,box-shadow .22s,transform .22s,background .22s}
 #ring #identity-pill:hover{background:linear-gradient(180deg,#0d2752f5,#071734f8);color:#ffffff;border-color:#aaf8ff;box-shadow:0 0 30px #42e0ff66,0 12px 32px #000717cc;transform:translateY(-2px)}
 #identity-pill .id-main{display:flex;flex-wrap:wrap;align-items:center;row-gap:2px}
-#identity-pill .id-sub{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:500 12px/1.3 var(--body);letter-spacing:.01em;color:#e0f4ff}
+#identity-pill .id-sub{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:2px;padding:4px 11px;border-radius:999px;background:rgba(255,196,86,.16);border:1px solid rgba(255,208,118,.55);font:700 12px/1.25 var(--body);letter-spacing:.015em;color:#ffd479;transition:background .2s,color .2s,border-color .2s}
+#identity-pill:hover .id-sub{background:#ffd479;color:#061428;border-color:#ffe5a3}
 #identity-pill .id-cta{font-style:normal;font-weight:800;font-size:11.5px;padding:3px 11px;border-radius:999px;background:#7cf3ff;border:1px solid #aaf8ff;color:#04152b;box-shadow:0 0 12px #5eeeff55}
 #identity-pill:hover .id-cta{background:#ffffff;color:#04152b;border-color:#ffffff}
 #identity-pill b{color:#8ff6ff;font-weight:800}
